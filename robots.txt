@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://22066ayushkumar-jpg.github.io/f1-reaction-test/sitemap.xml

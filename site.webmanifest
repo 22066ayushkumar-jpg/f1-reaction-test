@@ -1,0 +1,36 @@
+{
+  "name": "F1 Start Timer & Reaction Test",
+  "short_name": "F1 Start Timer",
+  "description": "Interactive Formula 1 starting lights simulator with five red lights, random 0.2\u20133.0 s hold, jump-start detection, optional 2026 blue pre-start warning, and millisecond reaction timing.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0f11",
+  "theme_color": "#0f0f11",
+  "categories": [
+    "games",
+    "sports",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

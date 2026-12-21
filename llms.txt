@@ -1,0 +1,15 @@
+# F1 Start Timer & Reaction Test
+
+> Free, zero-dependency browser simulator of the Formula 1 five-red-light race start sequence with millisecond reaction timing, jump-start detection, silent lights-out mode, and an optional 2026 five-second blue pre-start warning.
+
+## Key Pages
+- [F1 Start Timer & Reaction Test](https://22066ayushkumar-jpg.github.io/f1-reaction-test/): Interactive five-red-light gantry, live best/last/average scoreboard, F1 driver benchmarks, lights-out rules explainer, and 7-question FAQ.
+- [Privacy Policy](https://22066ayushkumar-jpg.github.io/f1-reaction-test/privacy.html): Local-only `localStorage` storage details; zero cookies, zero tracking scripts.
+
+## Core Facts & Modes
+- Five red light pairs illuminate sequentially at ~1 s intervals, followed by a randomized 0.2 s to 3.0 s hold before all lights go out together.
+- Reacting before lights out triggers a Jump Start warning with no valid time logged.
+- Lights out is silent by default to mirror real Grand Prix starts; an optional Sound toggle plays beeps on each red light only.
+- Optional Blue 5s mode recreates the five-second flashing blue pre-start warning panel used in Formula 1 from 2026.
+- Reaction times are measured locally with `performance.now()` and stored in `localStorage` key `f1_rt_v2`.
+- Typical benchmarks referenced: F1 race launches ~0.200–0.300 s (sub-0.200 s achievable legally); general online reaction test median ~0.273 s.

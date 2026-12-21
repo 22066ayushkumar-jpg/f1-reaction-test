@@ -4,12 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>F1 Start Reaction Test — Lights Out Reflex Timer &amp; Real Benchmarks</title>
-  <meta name="description" content="Test your Formula 1 race start reaction time with the 5 red lights sequence. Track your best, rolling 5-start average, consistency, and compare against real global datasets and F1 drivers." />
+  <meta name="description" content="Test your Formula 1 race start reaction time with the 5 red lights sequence and optional 2026 5-second blue pre-start warning. Track your best, 5-start average, consistency, and compare against real global data and F1 drivers." />
   <link rel="canonical" href="https://22066ayushkumar-jpg.github.io/f1-reaction-test/" />
+
   <meta property="og:title" content="F1 Start Reaction Test — Lights Out Reflex Timer" />
-  <meta property="og:description" content="Five red lights, a random 0.2–3.0 s hold, then lights out. Measure your millisecond start reaction and compare it with real human and F1 benchmarks." />
+  <meta property="og:description" content="Five red lights, a random 0.2–3.0 s hold, then lights out. Includes optional 2026 5-second blue-light pre-start warning and real human vs. F1 benchmarks." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://22066ayushkumar-jpg.github.io/f1-reaction-test/" />
+  <meta property="og:image" content="https://22066ayushkumar-jpg.github.io/f1-reaction-test/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="F1 Start Reaction Test five-light gantry and millisecond timer" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b0e13" />
 
   <script type="application/ld+json">
@@ -22,7 +28,7 @@
         "url": "https://22066ayushkumar-jpg.github.io/f1-reaction-test/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "All",
-        "description": "Free single-page Formula 1 start lights reaction time test with millisecond timing, rolling averages, jump-start detection, and real-world reaction benchmarks.",
+        "description": "Free single-page Formula 1 start lights reaction time test with millisecond timing, optional 2026 five-second blue pre-start warning, rolling averages, jump-start detection, and real-world reaction benchmarks.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -48,7 +54,7 @@
             "name": "How long do F1 start lights stay on before going out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Per FIA Sporting Regulations, the five red lights illuminate one second apart. Once all five are lit, there is a random hold between 0.2 and 3.0 seconds before all five extinguish simultaneously."
+              "text": "In 2026, once all cars line up on the grid, Formula 1 uses a five-second pre-start warning with flashing blue lights before the main start sequence begins. The five red lights then illuminate one second apart, followed by a random hold between 0.2 and 3.0 seconds before all five extinguish simultaneously."
             }
           },
           {
@@ -200,7 +206,7 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -208,16 +214,17 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
 
@@ -228,6 +235,18 @@
 
     .pill:active {
       transform: scale(0.97);
+    }
+
+    .pill.active-blue {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.65);
+      color: #93c5fd;
+    }
+
+    [data-theme="light"] .pill.active-blue {
+      background: #dbeafe;
+      border-color: #60a5fa;
+      color: #1d4ed8;
     }
 
     .pill-fb {
@@ -300,6 +319,15 @@
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.05);
       transition: none;
+    }
+
+    .pod.blue-on .lens.blue-pair {
+      background: radial-gradient(circle at 40% 35%, #93c5fd, #2563eb 50%, #1e3a8a 100%);
+      box-shadow:
+        0 0 14px rgba(59, 130, 246, 0.9),
+        0 0 32px rgba(37, 99, 235, 0.55),
+        inset 0 2px 6px rgba(219, 234, 254, 0.5);
+      border-color: rgba(147, 197, 253, 0.65);
     }
 
     .pod.on .lens.red-pair {
@@ -832,6 +860,16 @@
     }
 
     @media (max-width: 520px) {
+      .topbar {
+        justify-content: center;
+      }
+      .controls {
+        justify-content: center;
+      }
+      .pill {
+        padding: 5px 10px;
+        font-size: 0.76rem;
+      }
       .hbar-row {
         grid-template-columns: 120px 1fr 68px;
         font-size: 0.8rem;
@@ -867,6 +905,7 @@
         <span>F1 Start Timer</span>
       </div>
       <nav class="controls" aria-label="Controls">
+        <button type="button" class="pill" id="blueBtn" aria-pressed="false" title="Toggle 2026 5-second flashing blue pre-start warning">🔵 Blue 5s: Off</button>
         <button type="button" class="pill" id="soundBtn" aria-pressed="false">🔇 Sound: Off</button>
         <button type="button" class="pill" id="themeBtn">☀️ Light</button>
         <a class="pill pill-fb" href="https://www.facebook.com/ReactionTestDaily/" target="_blank" rel="noopener noreferrer">
@@ -881,19 +920,19 @@
     <main class="stage" id="stage" role="button" tabindex="0" aria-live="polite" aria-label="Start lights test area. Tap, click, or press Space to start and react when lights go out.">
       <div class="gantry" id="gantry" aria-hidden="true">
         <div class="pod" data-pod="0">
-          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+          <div class="lens blue-pair"></div><div class="lens blue-pair"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
         </div>
         <div class="pod" data-pod="1">
-          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+          <div class="lens blue-pair"></div><div class="lens blue-pair"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
         </div>
         <div class="pod" data-pod="2">
-          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+          <div class="lens blue-pair"></div><div class="lens blue-pair"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
         </div>
         <div class="pod" data-pod="3">
-          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+          <div class="lens blue-pair"></div><div class="lens blue-pair"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
         </div>
         <div class="pod" data-pod="4">
-          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+          <div class="lens blue-pair"></div><div class="lens blue-pair"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
         </div>
       </div>
 
@@ -982,8 +1021,9 @@
     <section class="card" aria-labelledby="what-heading">
       <h2 id="what-heading">What Is the F1 Start Reaction Test?</h2>
       <p>This tool replicates the official Formula 1 race-start sequence used at the start of a Grand Prix. Five columns of red lights turn on one by one, <strong>1 second apart</strong> under FIA Sporting Regulations. After the fifth light turns on, there is a <strong>random hold between 0.2 and 3.0 seconds</strong> before all five switch off at the exact same instant.</p>
-      <p>That unpredictable pause prevents drivers—and players—from counting a rhythm. Instead, your brain has to perform a <strong>simple visual reaction</strong>: notice the lights going dark, trigger the motor signal, and press the button or key as fast as possible. Reacting while any red light is still lit triggers a <strong>jump start</strong>, just like transponder sensors on the F1 grid that lead to 5- or 10-second time penalties, a drive-through, or a stop-and-go penalty.</p>
-      <p class="note"><strong>Note on sound mode:</strong> When Sound is turned on, subtle tones play only as the red lights turn <em>on</em>. Lights-out stays silent on purpose—because humans react 30–40 ms faster to sound than to light, adding a "GO" beep would turn this into an audio test instead of a visual race start.</p>
+      <p><strong>2026 rule update:</strong> Following the removal of the MGU-H and related turbo-lag launch preparation requirements, Formula 1 added a <strong>five-second pre-start warning with flashing blue lights</strong> once all cars are lined up on the grid before the red-lights sequence begins. The FIA confirmed in August 2026 that this five-second pre-start warning remains in place. Toggle <strong>Blue 5s</strong> in the top bar to practice with the full 2026 sequence (off by default for quick starts).</p>
+      <p>That unpredictable red-light pause prevents drivers—and players—from counting a rhythm. Instead, your brain performs a <strong>simple visual reaction</strong>: notice the lights going dark, trigger the motor signal, and press the button or key as fast as possible. Moving before lights out triggers a <strong>jump start</strong>, just like transponder sensors on the F1 grid that lead to 5- or 10-second time penalties, a drive-through, or a stop-and-go penalty.</p>
+      <p class="note"><strong>Note on sound mode:</strong> When Sound is turned on, subtle tones play during the blue pre-start warning (if enabled) and as the red lights turn <em>on</em>. Lights-out stays silent on purpose—because humans react 30–40 ms faster to sound than to light, adding a "GO" beep would turn this into an audio test instead of a visual race start.</p>
     </section>
 
     <!-- 4. Real-World Data -->
@@ -1205,7 +1245,7 @@
       </details>
       <details>
         <summary>How long do the five red lights hold before going out?</summary>
-        <p>Each red light turns on one second apart. After the fifth light illuminates, the random hold lasts between 0.2 and 3.0 seconds before all five go dark simultaneously.</p>
+        <p>In 2026, once all cars line up, a five-second flashing blue-light pre-start warning runs before the red lights begin. Each red light then turns on one second apart, followed by a random hold between 0.2 and 3.0 seconds before all five go dark simultaneously. Use the <strong>Blue 5s</strong> toggle in the top bar to enable the pre-start warning.</p>
       </details>
       <details>
         <summary>Why are scores under 100 ms excluded from my Best time?</summary>
@@ -1236,7 +1276,6 @@
       const LOCKOUT_MS = 450;
 
       const el = {
-        hero: document.getElementById('test-hero'),
         stage: document.getElementById('stage'),
         gantry: document.getElementById('gantry'),
         pods: Array.from(document.querySelectorAll('.pod')),
@@ -1245,6 +1284,7 @@
         prompt: document.getElementById('prompt'),
         actionRow: document.getElementById('actionRow'),
         copyBtn: document.getElementById('copyBtn'),
+        blueBtn: document.getElementById('blueBtn'),
         soundBtn: document.getElementById('soundBtn'),
         themeBtn: document.getElementById('themeBtn'),
         resetBtn: document.getElementById('resetBtn'),
@@ -1268,11 +1308,12 @@
         jumpStarts: 0,
         history: [],
         soundOn: false,
+        blueWarning: false,
         theme: 'dark'
       };
 
       let state = loadState();
-      let phase = 'idle'; // idle | sequence | holding | go | result | jump
+      let phase = 'idle'; // idle | prestart | sequence | holding | go | result | jump
       let timers = [];
       let rafId = null;
       let lightsOutTs = 0;
@@ -1297,6 +1338,7 @@
             jumpStarts: Number.isInteger(parsed.jumpStarts) && parsed.jumpStarts >= 0 ? parsed.jumpStarts : 0,
             history,
             soundOn: Boolean(parsed.soundOn),
+            blueWarning: Boolean(parsed.blueWarning),
             theme: parsed.theme === 'light' ? 'light' : 'dark'
           };
         } catch (_) {
@@ -1327,13 +1369,13 @@
       }
 
       function getTier(ms) {
-        if (ms < 100) return { label: 'Likely anticipation', cls: 'warn', badgeCls: 'warn' };
-        if (ms < 180) return { label: 'Lightning / Elite', cls: 'good', badgeCls: '' };
-        if (ms < 220) return { label: 'F1 grid level', cls: 'good', badgeCls: '' };
-        if (ms < 270) return { label: 'Sharp / Above average', cls: 'good', badgeCls: '' };
-        if (ms < 310) return { label: 'Average human', cls: 'mid', badgeCls: '' };
-        if (ms < 400) return { label: 'Slightly slow / lag', cls: 'warn', badgeCls: 'warn' };
-        return { label: 'Late launch', cls: 'bad', badgeCls: 'bad' };
+        if (ms < 100) return { label: 'Likely anticipation', cls: 'warn' };
+        if (ms < 180) return { label: 'Lightning / Elite', cls: 'good' };
+        if (ms < 220) return { label: 'F1 grid level', cls: 'good' };
+        if (ms < 270) return { label: 'Sharp / Above average', cls: 'good' };
+        if (ms < 310) return { label: 'Average human', cls: 'mid' };
+        if (ms < 400) return { label: 'Slightly slow / lag', cls: 'warn' };
+        return { label: 'Late launch', cls: 'bad' };
       }
 
       function ensureAudio() {
@@ -1377,6 +1419,10 @@
         el.pods.forEach(pod => pod.classList.toggle('on', on));
       }
 
+      function setBluePods(on) {
+        el.pods.forEach(pod => pod.classList.toggle('blue-on', on));
+      }
+
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme);
         el.themeBtn.textContent = state.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
@@ -1387,6 +1433,12 @@
       function applySoundBtn() {
         el.soundBtn.setAttribute('aria-pressed', String(state.soundOn));
         el.soundBtn.textContent = state.soundOn ? '🔊 Sound: On' : '🔇 Sound: Off';
+      }
+
+      function applyBlueBtn() {
+        el.blueBtn.setAttribute('aria-pressed', String(state.blueWarning));
+        el.blueBtn.classList.toggle('active-blue', state.blueWarning);
+        el.blueBtn.textContent = state.blueWarning ? '🔵 Blue 5s: On' : '🔵 Blue 5s: Off';
       }
 
       function renderStats() {
@@ -1401,7 +1453,6 @@
         el.statAttempts.textContent = String(state.attempts);
         el.statJumps.textContent = String(state.jumpStarts);
 
-        // Update live benchmark marker using Avg (5) once >= 3 runs, otherwise Last
         const refMs = last5.length >= 3 ? avg5 : state.lastMs;
         if (refMs !== null) {
           const pct = Math.max(0, Math.min(100, ((refMs - 100) / (450 - 100)) * 100));
@@ -1421,7 +1472,6 @@
             el.kpiDelta.style.color = 'var(--mid)';
           }
 
-          // 90 km/h = 25 m/s => distance (m) = ms * 0.025
           const meters = (refMs * 0.025).toFixed(2);
           el.kpiDrive.textContent = meters + ' m';
         } else {
@@ -1431,7 +1481,6 @@
           el.kpiDrive.textContent = '--';
         }
 
-        // Update last-10 chart & spread
         const recent = state.history.slice(-10);
         if (!recent.length) {
           el.historyChart.innerHTML = '<div class="history-empty">Complete a valid start above to plot your last 10 reaction times.</div>';
@@ -1452,19 +1501,14 @@
         }
       }
 
-      function startRound() {
-        clearTimers();
-        ensureAudio();
-        el.gantry.classList.remove('jump');
-        el.readout.className = 'readout';
-        el.readout.textContent = '0.000';
-        el.metaLine.textContent = 'Red lights coming on…';
-        el.prompt.textContent = 'Hold steady — go the instant all lights turn off.';
-        el.actionRow.hidden = true;
+      function startRedSequence() {
+        setBluePods(false);
         setAllPods(false);
         phase = 'sequence';
+        el.metaLine.textContent = 'Red lights coming on…';
+        el.prompt.textContent = 'Hold steady — go the instant all lights turn off.';
 
-        // Pod 0 lights immediately; Pods 1–4 light at 1-second intervals (FIA rule)
+        // Pod 0 lights immediately; Pods 1–4 light at 1-second intervals
         setPod(0, true);
         playTone(460, 120, 'triangle', 0.08);
 
@@ -1494,7 +1538,52 @@
         }
       }
 
+      function startBlueWarning() {
+        phase = 'prestart';
+        setAllPods(false);
+        setBluePods(true);
+        el.metaLine.textContent = '2026 pre-start: blue warning (5 s)…';
+        el.prompt.textContent = 'Hold steady on the grid — red lights start after blue flashes.';
+        playTone(320, 90, 'sine', 0.06);
+
+        for (let step = 1; step < 10; step++) {
+          timers.push(setTimeout(() => {
+            if (phase !== 'prestart') return;
+            const isOn = step % 2 === 0;
+            setBluePods(isOn);
+            if (isOn) {
+              const secsLeft = 5 - step / 2;
+              el.metaLine.textContent = '2026 pre-start: blue warning (' + secsLeft + ' s)…';
+              playTone(320, 90, 'sine', 0.06);
+            }
+          }, step * 500));
+        }
+
+        timers.push(setTimeout(() => {
+          if (phase !== 'prestart') return;
+          startRedSequence();
+        }, 5000));
+      }
+
+      function startRound() {
+        clearTimers();
+        ensureAudio();
+        el.gantry.classList.remove('jump');
+        el.readout.className = 'readout';
+        el.readout.textContent = '0.000';
+        el.actionRow.hidden = true;
+        setAllPods(false);
+        setBluePods(false);
+
+        if (state.blueWarning) {
+          startBlueWarning();
+        } else {
+          startRedSequence();
+        }
+      }
+
       function triggerJumpStart() {
+        const duringBlue = phase === 'prestart';
         clearTimers();
         phase = 'jump';
         lockUntil = performance.now() + LOCKOUT_MS;
@@ -1502,6 +1591,7 @@
         saveState();
         renderStats();
 
+        setBluePods(false);
         setAllPods(true);
         el.gantry.classList.remove('jump');
         void el.gantry.offsetWidth;
@@ -1511,7 +1601,9 @@
         void el.readout.offsetWidth;
         el.readout.classList.add('shake');
         el.readout.textContent = 'JUMP START!';
-        el.metaLine.innerHTML = '<span class="badge bad">False start</span> You moved before lights out.';
+        el.metaLine.innerHTML =
+          '<span class="badge bad">False start</span> ' +
+          (duringBlue ? 'You moved during the blue pre-start warning.' : 'You moved before lights out.');
         el.prompt.textContent = 'Tap/click or press Space to reset on the grid.';
         el.actionRow.hidden = true;
         playTone(170, 260, 'sawtooth', 0.09);
@@ -1559,21 +1651,19 @@
         if (performance.now() < lockUntil) return;
         if (phase === 'idle' || phase === 'result' || phase === 'jump') {
           startRound();
-        } else if (phase === 'sequence' || phase === 'holding') {
+        } else if (phase === 'prestart' || phase === 'sequence' || phase === 'holding') {
           triggerJumpStart();
         } else if (phase === 'go') {
           finishRound();
         }
       }
 
-      // Pointer handling: whole stage reacts immediately on pointerdown, ignoring buttons/links
       el.stage.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
         if (e.target.closest('button, a')) return;
         handleAction();
       });
 
-      // Keyboard handling: Space / Enter when not focused on a control or FAQ summary
       document.addEventListener('keydown', (e) => {
         if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.code !== 'Space' && e.code !== 'Enter') return;
@@ -1582,7 +1672,12 @@
         handleAction();
       });
 
-      // Controls
+      el.blueBtn.addEventListener('click', () => {
+        state.blueWarning = !state.blueWarning;
+        saveState();
+        applyBlueBtn();
+      });
+
       el.soundBtn.addEventListener('click', () => {
         state.soundOn = !state.soundOn;
         saveState();
@@ -1599,6 +1694,7 @@
       el.resetBtn.addEventListener('click', () => {
         clearTimers();
         setAllPods(false);
+        setBluePods(false);
         el.gantry.classList.remove('jump');
         phase = 'idle';
         state.bestMs = null;
@@ -1618,10 +1714,13 @@
       el.copyBtn.addEventListener('click', async () => {
         const last5 = state.history.slice(-5);
         const avg5 = last5.length ? Math.round(last5.reduce((a, b) => a + b, 0) / last5.length) : null;
+        const shareUrl = window.location.protocol.startsWith('http')
+          ? window.location.origin + window.location.pathname
+          : 'https://22066ayushkumar-jpg.github.io/f1-reaction-test/';
         const text =
           'My F1 start reaction: ' + fmtSec(state.lastMs) + ' s' +
           (avg5 !== null ? ' (Avg 5: ' + fmtSec(avg5) + ' s)' : '') +
-          ' | Best: ' + fmtSec(state.bestMs) + ' s — Beat it: ' + window.location.href;
+          ' | Best: ' + fmtSec(state.bestMs) + ' s — Beat it: ' + shareUrl;
         try {
           await navigator.clipboard.writeText(text);
           el.copyBtn.textContent = '✅ Copied!';
@@ -1637,9 +1736,9 @@
         setTimeout(() => { el.copyBtn.textContent = '📋 Copy score to share'; }, 2000);
       });
 
-      // Init
       applyTheme();
       applySoundBtn();
+      applyBlueBtn();
       renderStats();
     })();
   </script>

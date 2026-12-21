@@ -1,125 +1,281 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>F1 Start Timer — Reaction Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Start Reaction Test — Lights Out Reflex Timer &amp; Real Benchmarks</title>
+  <meta name="description" content="Test your Formula 1 race start reaction time with the 5 red lights sequence. Track your best, rolling 5-start average, consistency, and compare against real global datasets and F1 drivers." />
+  <link rel="canonical" href="https://22066ayushkumar-jpg.github.io/f1-reaction-test/" />
+  <meta property="og:title" content="F1 Start Reaction Test — Lights Out Reflex Timer" />
+  <meta property="og:description" content="Five red lights, a random 0.2–3.0 s hold, then lights out. Measure your millisecond start reaction and compare it with real human and F1 benchmarks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://22066ayushkumar-jpg.github.io/f1-reaction-test/" />
+  <meta name="theme-color" content="#0b0e13" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "F1 Start Reaction Test",
+        "url": "https://22066ayushkumar-jpg.github.io/f1-reaction-test/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "description": "Free single-page Formula 1 start lights reaction time test with millisecond timing, rolling averages, jump-start detection, and real-world reaction benchmarks.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "sameAs": [
+          "https://www.facebook.com/ReactionTestDaily/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a good F1 reaction time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Professional Formula 1 drivers typically launch roughly 0.200 to 0.300 seconds (200–300 ms) after lights out. Most people on online reaction tests score between 250 and 300 ms, with a global online median of 273 ms and average of 284 ms. Scoring consistently under 250 ms is sharp, and under 200 ms puts you in F1 launch territory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do F1 start lights stay on before going out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per FIA Sporting Regulations, the five red lights illuminate one second apart. Once all five are lit, there is a random hold between 0.2 and 3.0 seconds before all five extinguish simultaneously."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does anything under 100 ms count as anticipation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The physiological minimum for a true human visual reaction is roughly 100 to 120 ms. In track and field, World Athletics treats any start reaction under 100 ms as a false start because it is too fast to be a genuine response to the stimulus."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my reaction time slower on a phone than on a desktop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Touchscreens, display refresh rates, and operating system effects add latency. Desktop setups typically add around 30 ms of lag, while phones and wireless peripherals can add up to 80 ms on top of your biological reaction time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is there no beep when the lights go out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Humans react roughly 30 to 40 ms faster to sound (~160–170 ms) than to light (~200–250 ms in a lab). Keeping lights-out silent ensures the test strictly measures visual reaction time, just like a real race start."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-    /* ==========================================================================
-       Theme Variables & Reset
-       ========================================================================== */
     :root {
-      --bg: #f4f4f6;
-      --surface: #e7e7ec;
-      --surface-hover: #dcdce3;
-      --text: #18181b;
-      --text-muted: #52525b;
-      --text-subtle: #71717a;
-      --border: rgba(24, 24, 27, 0.12);
-
-      --gantry-bar: #1e1e22;
-      --pod-bg: #111113;
-      --pod-border: #2a2a30;
-      --lens-off: #27272c;
-      --lens-off-highlight: #34343b;
-      --lens-red: #ff1e1e;
-      --lens-red-core: #ff7b7b;
-      --lens-red-glow: rgba(255, 30, 30, 0.72);
-      --lens-red-ambient: rgba(255, 30, 30, 0.34);
-
-      --accent-red: #dc2626;
-      --accent-green: #16a34a;
-      --accent-amber: #d97706;
-      --focus-ring: #2563eb;
+      --bg: #0b0e13;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --border: #252f42;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --pod-bg: #0f1319;
+      --pod-border: #2a313e;
+      --lens-off-1: #2a2f38;
+      --lens-off-2: #14171d;
+      --beam: #222938;
+      --good: #22e58b;
+      --mid: #60a5fa;
+      --warn: #fbbf24;
+      --bad: #ff4d57;
+      --accent: #ef4444;
+      --fb: #1877f2;
+      --light-size: clamp(28px, min(11vw, 6.2vh), 50px);
+      --light-gap: clamp(6px, 1.3vh, 11px);
+      --pod-pad: clamp(6px, 1.2vh, 11px);
     }
 
-    [data-theme="dark"] {
-      --bg: #0f0f11;
-      --surface: #1b1b1f;
-      --surface-hover: #26262c;
-      --text: #f4f4f6;
-      --text-muted: #a1a1aa;
-      --text-subtle: #71717a;
-      --border: rgba(244, 244, 246, 0.12);
-
-      --gantry-bar: #27272c;
-      --pod-bg: #08080a;
-      --pod-border: #323238;
-      --lens-off: #1e1e22;
-      --lens-off-highlight: #2a2a30;
-
-      --accent-red: #f87171;
-      --accent-green: #4ade80;
-      --accent-amber: #fbbf24;
-      --focus-ring: #60a5fa;
+    [data-theme="light"] {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #e9edf4;
+      --border: #d2d9e6;
+      --text: #0f172a;
+      --muted: #475569;
+      --pod-bg: #1e2430;
+      --pod-border: #333c4f;
+      --lens-off-1: #3b4252;
+      --lens-off-2: #1b2029;
+      --beam: #94a3b8;
+      --good: #059669;
+      --mid: #0284c7;
+      --warn: #b45309;
+      --bad: #dc2626;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* ==========================================================================
-       Main Interactive Stage
-       ========================================================================== */
+    button, a {
+      font: inherit;
+      color: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--mid);
+      outline-offset: 2px;
+    }
+
+    /* ---------- FIRST-FOLD HERO TEST ---------- */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(10px, 2vh, 18px) clamp(12px, 3vw, 24px);
+      gap: clamp(8px, 1.8vh, 16px);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .pill:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .pill:active {
+      transform: scale(0.97);
+    }
+
+    .pill-fb {
+      background: rgba(24, 119, 242, 0.14);
+      border-color: rgba(24, 119, 242, 0.45);
+      color: #60a5fa;
+    }
+
+    [data-theme="light"] .pill-fb {
+      background: #e8f1fe;
+      border-color: #93c5fd;
+      color: #185bc4;
+    }
+
+    /* Interactive Stage */
     .stage {
-      position: relative;
+      width: 100%;
+      max-width: 760px;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      height: 100%;
-      padding: 1.5rem 1rem 4.5rem;
+      gap: clamp(10px, 2vh, 20px);
       cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
+      padding: 6px 0;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
 
-    /* ==========================================================================
-       F1 Starting Lights Gantry
-       ========================================================================== */
     .gantry {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 2.2vw, 18px);
-      width: 100%;
-      max-width: 580px;
-      margin-bottom: clamp(1.75rem, 5vw, 2.75rem);
-      padding: 0 4px;
+      gap: clamp(6px, 1.8vw, 12px);
+      padding: 4px 0;
     }
 
-    /* Horizontal crossbar behind the 5 pods */
     .gantry::before {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
+      left: -10px;
+      right: -10px;
       top: 50%;
-      height: clamp(16px, 3.2vw, 24px);
+      height: clamp(8px, 1.6vh, 14px);
       transform: translateY(-50%);
-      background: var(--gantry-bar);
+      background: var(--beam);
       border-radius: 999px;
-      box-shadow:
-        inset 0 2px 4px rgba(0, 0, 0, 0.45),
-        0 4px 12px rgba(0, 0, 0, 0.14);
       z-index: 0;
     }
 
@@ -128,772 +284,1363 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1 1 0;
-      max-width: 96px;
-      min-width: 48px;
-      padding: clamp(8px, 1.8vw, 14px) clamp(7px, 1.6vw, 12px);
-      gap: clamp(6px, 1.4vw, 11px);
+      gap: var(--light-gap);
+      padding: var(--pod-pad);
       background: var(--pod-bg);
-      border: 2px solid var(--pod-border);
-      border-radius: clamp(12px, 2.5vw, 20px);
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.24),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--pod-border);
+      border-radius: clamp(10px, 2vw, 14px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
 
-    /* Individual recessed circular LED lens */
     .lens {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
+      width: var(--light-size);
+      height: var(--light-size);
       border-radius: 50%;
-      background: radial-gradient(
-        circle at 35% 30%,
-        var(--lens-off-highlight) 0%,
-        var(--lens-off) 65%,
-        #141417 100%
-      );
+      background: radial-gradient(circle at 38% 32%, var(--lens-off-1), var(--lens-off-2) 72%);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: none;
+    }
+
+    .pod.on .lens.red-pair {
+      background: radial-gradient(circle at 40% 35%, #ff8a8a, #ff2121 48%, #a60000 100%);
       box-shadow:
-        inset 0 3px 6px rgba(0, 0, 0, 0.72),
-        0 1px 0 rgba(255, 255, 255, 0.06);
-      /* ZERO transition on lights for mathematically instant flash */
+        0 0 14px rgba(255, 34, 34, 0.9),
+        0 0 34px rgba(255, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 220, 220, 0.45);
+      border-color: rgba(255, 160, 160, 0.55);
     }
 
-    /* Subtle inner lens texture ring */
-    .lens::after {
-      content: "";
-      position: absolute;
-      inset: 14%;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      pointer-events: none;
+    .gantry.jump .pod .lens.red-pair {
+      animation: jumpPulse 0.18s ease-in-out 2;
     }
 
-    /* Bottom 2 lenses glow vivid F1 LED red when pod has .on */
-    .pod.on .lens-active {
-      background: radial-gradient(
-        circle at 38% 35%,
-        var(--lens-red-core) 0%,
-        var(--lens-red) 42%,
-        #c80000 100%
-      );
-      box-shadow:
-        0 0 14px var(--lens-red-glow),
-        0 0 32px var(--lens-red-ambient),
-        inset 0 2px 5px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 6px rgba(100, 0, 0, 0.55);
+    @keyframes jumpPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.45); }
     }
 
-    .pod.on .lens-active::after {
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    /* Subtle shake animation on Jump Start */
-    @keyframes gantry-shake {
-      0%, 100% { transform: translateX(0); }
-      18% { transform: translateX(-8px); }
-      36% { transform: translateX(8px); }
-      54% { transform: translateX(-5px); }
-      72% { transform: translateX(5px); }
-      88% { transform: translateX(-2px); }
-    }
-
-    .shake {
-      animation: gantry-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-
-    /* ==========================================================================
-       Timer Readout & Status Text
-       ========================================================================== */
     .readout-wrap {
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      width: 100%;
-      max-width: 560px;
+      gap: 4px;
     }
 
-    .timer {
-      font-size: clamp(3.4rem, 13vw, 6.4rem);
-      font-weight: 700;
-      line-height: 1;
+    .readout {
+      margin: 0;
+      font-size: clamp(2.4rem, min(14vw, 9.5vh), 4.8rem);
+      font-weight: 800;
+      line-height: 1.02;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       color: var(--text);
-      margin-bottom: 0.45rem;
     }
 
-    .timer.is-jump {
-      color: var(--accent-red);
-      font-size: clamp(2.4rem, 8.5vw, 4.2rem);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+    .readout.good { color: var(--good); }
+    .readout.mid { color: var(--mid); }
+    .readout.warn { color: var(--warn); }
+    .readout.bad { color: var(--bad); }
+
+    .shake {
+      animation: shakeX 0.36s cubic-bezier(.36, .07, .19, .97);
     }
 
-    .timer.is-best {
-      color: var(--accent-green);
+    @keyframes shakeX {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
     }
 
-    .sub-readout {
-      min-height: 1.4rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-subtle);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 0.9rem;
-    }
-
-    .sub-readout .badge-best {
-      color: var(--accent-green);
-      font-weight: 700;
-      margin-left: 0.4rem;
-    }
-
-    .sub-readout .badge-pace {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .status {
-      min-height: 2.8rem;
-      max-width: 440px;
-      font-size: clamp(0.95rem, 2.4vw, 1.05rem);
-      line-height: 1.45;
-      color: var(--text-muted);
-      margin-bottom: 1.65rem;
-    }
-
-    .status.is-jump {
-      color: var(--accent-red);
-      font-weight: 500;
-    }
-
-    /* ==========================================================================
-       Stats Strip (Best, Last, Avg 5, Attempts)
-       ========================================================================== */
-    .best-line {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 0.65rem;
-    }
-
-    .best-line span {
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-right: 0.35rem;
-    }
-
-    .stats-strip {
+    .meta-line {
+      min-height: 1.4em;
+      font-size: clamp(0.86rem, 2vw, 0.98rem);
+      color: var(--muted);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.84rem;
-      color: var(--text-subtle);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(34, 229, 139, 0.14);
+      color: var(--good);
+    }
+
+    .badge.warn {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--warn);
+    }
+
+    .badge.bad {
+      background: rgba(255, 77, 87, 0.16);
+      color: var(--bad);
+    }
+
+    .prompt {
+      margin: 2px 0 0;
+      font-size: clamp(0.88rem, 2vw, 1rem);
+      color: var(--text);
+      opacity: 0.85;
+      text-align: center;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .action-row[hidden] {
+      display: none;
+    }
+
+    /* Stats Footer Inside Hero */
+    .stats-bar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .best-line {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-item strong {
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-left: 0.25rem;
+    .best-line strong {
+      color: var(--text);
+      font-weight: 700;
     }
 
-    /* ==========================================================================
-       Bottom Corner Utility Controls
-       ========================================================================== */
-    .controls {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+    .stats-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2.5vw, 22px);
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .scroll-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .scroll-hint:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* ---------- BELOW-THE-FOLD DATA & GUIDE ---------- */
+    .content {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px clamp(14px, 3vw, 24px) 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(18px, 3vw, 26px);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .card p.muted, .note {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Benchmark Scale Marker */
+    .scale-wrap {
+      margin: 16px 0 8px;
+    }
+
+    .scale-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24 0%, #22e58b 18%, #22e58b 38%, #60a5fa 60%, #f59e0b 82%, #ef4444 100%);
+      margin: 34px 0 38px;
+    }
+
+    .scale-tick {
+      position: absolute;
+      top: 100%;
+      transform: translateX(-50%);
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-tick::before {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 6px;
+      background: var(--muted);
+      margin: -6px auto 3px;
+    }
+
+    .scale-marker {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: left 0.25s ease;
+    }
+
+    .scale-marker::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--text);
+    }
+
+    /* Recent Attempts Chart */
+    .history-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 110px;
+      padding: 12px 10px 6px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .history-empty {
+      margin: auto;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .bar-col {
+      flex: 1;
+      min-width: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bar-val {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--mid);
+      min-height: 8px;
+      transition: height 0.2s ease;
+    }
+
+    .bar-fill.good { background: var(--good); }
+    .bar-fill.warn { background: var(--warn); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      margin-top: 2px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Stimulus Comparison Bars */
+    .hbars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .hbar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .hbar-track {
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .hbar-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Two-column list grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Facebook Community CTA */
+    .fb-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 1.15rem;
-      pointer-events: none;
-      z-index: 10;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(24, 119, 242, 0.16), rgba(24, 119, 242, 0.04));
+      border-color: rgba(24, 119, 242, 0.4);
     }
 
-    .controls-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      pointer-events: auto;
-    }
-
-    .util-btn {
-      appearance: none;
-      background: var(--surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.42rem 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
+    .fb-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      gap: 8px;
+      background: var(--fb);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .util-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text);
+    .fb-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
-    .util-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+    /* FAQ */
+    details {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
     }
 
-    .util-btn.is-active {
-      color: var(--text);
-      border-color: var(--text-subtle);
+    details:first-of-type {
+      border-top: none;
+      padding-top: 4px;
     }
 
-    .util-btn.link-btn {
-      background: transparent;
-      border-color: transparent;
-      color: var(--text-subtle);
-      padding: 0.42rem 0.65rem;
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .util-btn.link-btn:hover {
-      background: var(--surface);
-      color: var(--text);
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1;
     }
 
-    .util-btn.hidden {
-      visibility: hidden;
-      pointer-events: none;
+    details[open] summary::after {
+      content: "−";
     }
 
-    @media (max-width: 420px) {
-      .controls {
-        padding: 0.65rem 0.75rem;
+    details p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 6px 12px 24px;
+    }
+
+    .site-footer a {
+      color: var(--mid);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .hbar-row {
+        grid-template-columns: 120px 1fr 68px;
+        font-size: 0.8rem;
       }
-      .util-btn {
-        padding: 0.4rem 0.7rem;
-        font-size: 0.76rem;
+      .scale-tick {
+        font-size: 0.65rem;
       }
-      .gantry {
+    }
+
+    @media (max-height: 650px) {
+      .hero {
         gap: 6px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .stage {
+        gap: 8px;
+      }
+      :root {
+        --light-size: clamp(26px, min(10vw, 5.8vh), 42px);
+        --light-gap: 6px;
+        --pod-pad: 7px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="stage" id="stage" role="application" aria-label="F1 Start Reaction Test">
-    <!-- 5 Starting Light Pods on a Horizontal Gantry -->
-    <div class="gantry" id="gantry" aria-hidden="true">
-      <div class="pod" data-pod="0">
-        <div class="lens"></div>
-        <div class="lens"></div>
-        <div class="lens lens-active"></div>
-        <div class="lens lens-active"></div>
+  <!-- ========== FIRST-FOLD INTERACTIVE F1 REACTION TEST ========== -->
+  <section class="hero" id="test-hero" aria-label="F1 Start Reaction Test">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>F1 Start Timer</span>
       </div>
-      <div class="pod" data-pod="1">
-        <div class="lens"></div>
-        <div class="lens"></div>
-        <div class="lens lens-active"></div>
-        <div class="lens lens-active"></div>
+      <nav class="controls" aria-label="Controls">
+        <button type="button" class="pill" id="soundBtn" aria-pressed="false">🔇 Sound: Off</button>
+        <button type="button" class="pill" id="themeBtn">☀️ Light</button>
+        <a class="pill pill-fb" href="https://www.facebook.com/ReactionTestDaily/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+          </svg>
+          <span>ReactionTestDaily</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage" role="button" tabindex="0" aria-live="polite" aria-label="Start lights test area. Tap, click, or press Space to start and react when lights go out.">
+      <div class="gantry" id="gantry" aria-hidden="true">
+        <div class="pod" data-pod="0">
+          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+        </div>
+        <div class="pod" data-pod="1">
+          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+        </div>
+        <div class="pod" data-pod="2">
+          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+        </div>
+        <div class="pod" data-pod="3">
+          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+        </div>
+        <div class="pod" data-pod="4">
+          <div class="lens"></div><div class="lens"></div><div class="lens red-pair"></div><div class="lens red-pair"></div>
+        </div>
       </div>
-      <div class="pod" data-pod="2">
-        <div class="lens"></div>
-        <div class="lens"></div>
-        <div class="lens lens-active"></div>
-        <div class="lens lens-active"></div>
+
+      <div class="readout-wrap">
+        <h1 class="readout" id="readout">0.000</h1>
+        <div class="meta-line" id="metaLine">Tap/click the gantry or press Space to line up</div>
+        <p class="prompt" id="prompt">Five red lights on, random hold (0.2–3.0 s), go when they go out.</p>
+        <div class="action-row" id="actionRow" hidden>
+          <button type="button" class="pill" id="copyBtn">📋 Copy score to share</button>
+        </div>
       </div>
-      <div class="pod" data-pod="3">
-        <div class="lens"></div>
-        <div class="lens"></div>
-        <div class="lens lens-active"></div>
-        <div class="lens lens-active"></div>
+    </main>
+
+    <div class="stats-bar">
+      <div class="best-line">Best: <strong id="statBest">--.---</strong></div>
+      <div class="stats-row">
+        <span>Last: <strong id="statLast">--.---</strong></span>
+        <span>Avg (5): <strong id="statAvg">--.---</strong></span>
+        <span>Median: <strong id="statMedian">--.---</strong></span>
+        <span>Attempts: <strong id="statAttempts">0</strong></span>
+        <span>Jumps: <strong id="statJumps">0</strong></span>
+        <button type="button" class="pill" id="resetBtn" style="padding:3px 10px;font-size:0.76rem;">Reset</button>
       </div>
-      <div class="pod" data-pod="4">
-        <div class="lens"></div>
-        <div class="lens"></div>
-        <div class="lens lens-active"></div>
-        <div class="lens lens-active"></div>
-      </div>
+      <a class="scroll-hint" href="#benchmarks">Score guide &amp; real reaction data ↓</a>
     </div>
+  </section>
 
-    <!-- Readout & Instructions -->
-    <div class="readout-wrap">
-      <div class="timer" id="timer" aria-live="polite">00.000</div>
-      <div class="sub-readout" id="subReadout"></div>
-      <p class="status" id="status">
-        Tap/click or press Space when you're ready to race, then tap again when the lights go out.
-      </p>
+  <!-- ========== BELOW-THE-FOLD DATA, GUIDE & COMMUNITY ========== -->
+  <div class="content" id="benchmarks">
 
-      <div class="best-line">
-        <span>Best:</span><strong id="bestDisplay">--.---</strong>
+    <!-- 1. Your Live Comparison & History -->
+    <section class="card" aria-labelledby="live-data-heading">
+      <h2 id="live-data-heading">Your Live Comparison &amp; Session Consistency</h2>
+      <p class="muted">One fast click can be luck; your 5-start average and spread show your real reflex speed on this device.</p>
+
+      <div class="scale-wrap">
+        <div class="scale-track" role="img" aria-label="Scale from 100 ms to 450 ms comparing your score with F1 drivers and online medians.">
+          <div class="scale-marker" id="scaleMarker" style="left: 49%; opacity: 0;">You: --</div>
+          <span class="scale-tick" style="left: 0%;">100 ms<br />Floor</span>
+          <span class="scale-tick" style="left: 28.6%;">200 ms<br />F1 avg</span>
+          <span class="scale-tick" style="left: 37.4%;">231 ms<br />Lab avg</span>
+          <span class="scale-tick" style="left: 49.4%;">273 ms<br />Online med</span>
+          <span class="scale-tick" style="left: 71.4%;">350 ms<br />Slow</span>
+          <span class="scale-tick" style="left: 100%;">450 ms</span>
+        </div>
       </div>
 
-      <div class="stats-strip" id="statsStrip">
-        <div class="stat-item">Last:<strong id="lastDisplay">--.---</strong></div>
-        <div class="stat-item">Avg (5):<strong id="avgDisplay">--.---</strong></div>
-        <div class="stat-item">Attempts:<strong id="attemptsDisplay">0</strong></div>
+      <div class="history-chart" id="historyChart" aria-label="Recent reaction times bar chart">
+        <div class="history-empty">Complete a valid start above to plot your last 10 reaction times.</div>
       </div>
-    </div>
-  </main>
 
-  <!-- Subtle Bottom Corner Utility Controls -->
-  <footer class="controls" id="controls">
-    <div class="controls-group">
-      <button type="button" class="util-btn" id="soundToggle" aria-pressed="false">
-        <span id="soundIcon" aria-hidden="true">🔇</span>
-        <span id="soundLabel">Sound: Off</span>
-      </button>
-      <button type="button" class="util-btn" id="themeToggle" aria-label="Toggle dark or light theme">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Dark</span>
-      </button>
-    </div>
+      <div class="mini-stats">
+        <div class="kpi">
+          <div class="kpi-label">Consistency (Spread)</div>
+          <div class="kpi-val" id="kpiSpread">--</div>
+          <div class="kpi-sub">Fastest vs. slowest (last 10)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">vs. Online Median</div>
+          <div class="kpi-val" id="kpiDelta">--</div>
+          <div class="kpi-sub">Compared to 273 ms median</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Reaction Distance</div>
+          <div class="kpi-val" id="kpiDrive">--</div>
+          <div class="kpi-sub">Traveled at 90 km/h (56 mph)</div>
+        </div>
+      </div>
+    </section>
 
-    <div class="controls-group">
-      <button type="button" class="util-btn link-btn hidden" id="resetBestBtn">
-        Reset best
-      </button>
-    </div>
+    <!-- 2. Facebook Community Card -->
+    <section class="card fb-card" aria-labelledby="community-heading">
+      <div style="flex:1;min-width:240px;">
+        <h2 id="community-heading" style="margin-bottom:6px;">Daily Reaction Challenges on Facebook</h2>
+        <p class="muted" style="margin:0;">Post your best time, compare your 5-start average with others, and try daily reflex tests on the <strong>ReactionTestDaily</strong> community page.</p>
+      </div>
+      <a class="fb-btn" href="https://www.facebook.com/ReactionTestDaily/" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+        </svg>
+        Follow ReactionTestDaily
+      </a>
+    </section>
+
+    <!-- 3. What Is This Test -->
+    <section class="card" aria-labelledby="what-heading">
+      <h2 id="what-heading">What Is the F1 Start Reaction Test?</h2>
+      <p>This tool replicates the official Formula 1 race-start sequence used at the start of a Grand Prix. Five columns of red lights turn on one by one, <strong>1 second apart</strong> under FIA Sporting Regulations. After the fifth light turns on, there is a <strong>random hold between 0.2 and 3.0 seconds</strong> before all five switch off at the exact same instant.</p>
+      <p>That unpredictable pause prevents drivers—and players—from counting a rhythm. Instead, your brain has to perform a <strong>simple visual reaction</strong>: notice the lights going dark, trigger the motor signal, and press the button or key as fast as possible. Reacting while any red light is still lit triggers a <strong>jump start</strong>, just like transponder sensors on the F1 grid that lead to 5- or 10-second time penalties, a drive-through, or a stop-and-go penalty.</p>
+      <p class="note"><strong>Note on sound mode:</strong> When Sound is turned on, subtle tones play only as the red lights turn <em>on</em>. Lights-out stays silent on purpose—because humans react 30–40 ms faster to sound than to light, adding a "GO" beep would turn this into an audio test instead of a visual race start.</p>
+    </section>
+
+    <!-- 4. Real-World Data -->
+    <section class="card" aria-labelledby="real-data-heading">
+      <h2 id="real-data-heading">Real Data: How Fast Do People Actually React?</h2>
+      <p class="muted">Online browser tests measure your biology <em>plus</em> screen, mouse, or touchscreen latency. Here is what large public datasets and published studies actually show.</p>
+
+      <div class="mini-stats" style="margin-bottom:18px;">
+        <div class="kpi">
+          <div class="kpi-label">Online Median</div>
+          <div class="kpi-val">273 ms</div>
+          <div class="kpi-sub">Human Benchmark (81M+ clicks)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Online Average</div>
+          <div class="kpi-val">284 ms</div>
+          <div class="kpi-sub">Includes ~30 ms typical PC lag</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Lab Adult Baseline</div>
+          <div class="kpi-val">~231 ms</div>
+          <div class="kpi-sub">Simple visual stimulus, calibrated</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">F1 Driver Launch</div>
+          <div class="kpi-val">~200 ms</div>
+          <div class="kpi-sub">Typical race start: 0.200–0.300 s</div>
+        </div>
+      </div>
+
+      <h3>Reaction Time by Stimulus Type</h3>
+      <div class="hbars">
+        <div class="hbar-row">
+          <span>Touch (tactile)</span>
+          <div class="hbar-track"><div class="hbar-fill" style="width:33%;background:#22e58b;"></div></div>
+          <span class="hbar-num">~150 ms</span>
+        </div>
+        <div class="hbar-row">
+          <span>Sound (auditory)</span>
+          <div class="hbar-track"><div class="hbar-fill" style="width:37%;background:#34d399;"></div></div>
+          <span class="hbar-num">160–170 ms</span>
+        </div>
+        <div class="hbar-row">
+          <span>Light (lab visual)</span>
+          <div class="hbar-track"><div class="hbar-fill" style="width:52%;background:#60a5fa;"></div></div>
+          <span class="hbar-num">200–250 ms</span>
+        </div>
+        <div class="hbar-row">
+          <span>Light (online browser)</span>
+          <div class="hbar-track"><div class="hbar-fill" style="width:62%;background:#fbbf24;"></div></div>
+          <span class="hbar-num">273–284 ms</span>
+        </div>
+        <div class="hbar-row">
+          <span>Choice RT (multi-option)</span>
+          <div class="hbar-track"><div class="hbar-fill" style="width:88%;background:#ef4444;"></div></div>
+          <span class="hbar-num">300–500 ms</span>
+        </div>
+      </div>
+
+      <h3>How Different Groups Compare</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Group / Benchmark</th>
+              <th>Typical Time</th>
+              <th>Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Human visual floor</strong></td>
+              <td>100–120 ms</td>
+              <td>Below 100 ms is treated as anticipation; World Athletics marks &lt;100 ms starts as false starts.</td>
+            </tr>
+            <tr>
+              <td><strong>Olympic sprinters</strong></td>
+              <td>166–169 ms</td>
+              <td>Beijing Olympics mean start RT (166 ms men, 169 ms women)—reacting to an <em>auditory</em> starter gun.</td>
+            </tr>
+            <tr>
+              <td><strong>F1 race starts</strong></td>
+              <td>200–300 ms</td>
+              <td>Formula 1 puts average launches at ~0.2 s. Valtteri Bottas logged an official 0.201 s start in Austria 2017 (and reported 0.04 s at Japan 2019, widely viewed as anticipating the lights).</td>
+            </tr>
+            <tr>
+              <td><strong>2024 F1 driver averages</strong></td>
+              <td>260–280 ms</td>
+              <td>Reported 2024 season averages: Lewis Hamilton 0.26 s, Oscar Piastri 0.26 s, Lando Norris 0.27 s, Max Verstappen 0.28 s.</td>
+            </tr>
+            <tr>
+              <td><strong>Fighter pilots</strong></td>
+              <td>230–250 ms</td>
+              <td>U.S. Naval Institute (2017) data puts pilots near the adult average—relying on anticipation and training over raw reflex alone.</td>
+            </tr>
+            <tr>
+              <td><strong>Esports pros vs. athletes</strong></td>
+              <td>249 ms vs. 256 ms</td>
+              <td>Bickmann et al. (2021) found minimal raw simple-RT gap between esports pros and traditional athletes; consistency and pattern reading win out.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Average Visual Reaction Time by Age</h3>
+      <p class="muted">Based on public benchmark literature and large datasets such as Der &amp; Deary (2006; 7,130 UK adults) and the combined MindCrowd / UK Biobank studies (Talboom et al., 2021; 233,000+ participants). Simple reaction time peaks in the late teens to 20s and stays relatively flat until roughly age 60 before slowing more steeply.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Age Range</th>
+              <th>Typical Visual RT</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10–19</td><td>200–240 ms</td><td>Fast developing reflexes</td></tr>
+            <tr><td>20–29</td><td>200–230 ms</td><td>Peak reaction speed</td></tr>
+            <tr><td>30–39</td><td>220–250 ms</td><td>Slight gradual decline</td></tr>
+            <tr><td>40–49</td><td>240–270 ms</td><td>Consistent adult baseline</td></tr>
+            <tr><td>50–59</td><td>250–290 ms</td><td>Moderate slowing</td></tr>
+            <tr><td>60–69</td><td>270–320 ms</td><td>Noticeable age-related shift</td></tr>
+            <tr><td>70+</td><td>300–350+ ms</td><td>Varies widely with health &amp; practice</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Score Tiers Explained -->
+    <section class="card" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading">Score Tiers Explained</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Score (Seconds)</th>
+              <th>Milliseconds</th>
+              <th>Rating</th>
+              <th>What It Means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&lt; 0.100 s</td>
+              <td>&lt; 100 ms</td>
+              <td><span class="dot" style="background:var(--warn);"></span>Likely Anticipation</td>
+              <td>Faster than human visual processing allows; excluded from Best because it is almost certainly a timed guess.</td>
+            </tr>
+            <tr>
+              <td>0.100 – 0.179 s</td>
+              <td>100–179 ms</td>
+              <td><span class="dot" style="background:var(--good);"></span>Lightning / Elite</td>
+              <td>Rare peak reflex territory on low-latency hardware—hard to sustain across 5 consecutive starts.</td>
+            </tr>
+            <tr>
+              <td>0.180 – 0.219 s</td>
+              <td>180–219 ms</td>
+              <td><span class="dot" style="background:var(--good);"></span>F1 Grid Level</td>
+              <td>Matches the ~0.200 s launch benchmark reported for Formula 1 drivers.</td>
+            </tr>
+            <tr>
+              <td>0.220 – 0.269 s</td>
+              <td>220–269 ms</td>
+              <td><span class="dot" style="background:var(--good);"></span>Sharp / Above Average</td>
+              <td>Quicker than the 273 ms online median and inside a competitive real-world start window.</td>
+            </tr>
+            <tr>
+              <td>0.270 – 0.309 s</td>
+              <td>270–309 ms</td>
+              <td><span class="dot" style="background:var(--mid);"></span>Average Human</td>
+              <td>Right on target with the global online median (273 ms) and average (284 ms).</td>
+            </tr>
+            <tr>
+              <td>0.310 – 0.399 s</td>
+              <td>310–399 ms</td>
+              <td><span class="dot" style="background:var(--warn);"></span>Slightly Slow</td>
+              <td>Very common on mobile touchscreens, wireless mice, or when slightly tired or distracted.</td>
+            </tr>
+            <tr>
+              <td>0.400 s +</td>
+              <td>400 ms +</td>
+              <td><span class="dot" style="background:var(--bad);"></span>Late Launch</td>
+              <td>Hesitation, background distraction, or heavy input lag. Stay loose and stare directly at the lights.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Factors That Affect Your Score -->
+    <section class="card" aria-labelledby="factors-heading">
+      <h2 id="factors-heading">Why Hardware &amp; Lifestyle Change Your Score</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Monitor &amp; Input Lag (20–80 ms)</h3>
+          <p>Typical desktop/laptop setups add ~30 ms of lag; touchscreens and power-saving wireless mice can add up to 80 ms. In one lab measurement, a 120 Hz display showed lights-out about 16 ms sooner than a 60 Hz display.</p>
+        </div>
+        <div class="info-box">
+          <h3>Sleep &amp; Fatigue (+30–70 ms)</h3>
+          <p>Being sleep-deprived noticeably slows reactions. One classic study (Williamson &amp; Feyer, 2000) found 17–19 hours awake impaired certain reaction tasks similarly to a 0.05% blood alcohol level.</p>
+        </div>
+        <div class="info-box">
+          <h3>Dominant Hand &amp; Technique</h3>
+          <p>Right-handers react roughly 10–15 ms faster with their dominant hand. Rest your finger lightly on the spacebar or mouse button instead of hovering above it.</p>
+        </div>
+        <div class="info-box">
+          <h3>Real-World Driving Distance</h3>
+          <p>At 90 km/h (56 mph), every extra 100 ms costs 2.5 meters (8.2 ft) of road before your foot even hits the brake. An average 250 ms reaction covers 6.25 meters (20.5 ft).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details>
+        <summary>What is a good F1 reaction time?</summary>
+        <p>Formula 1 drivers typically react in 0.200 to 0.300 s (200–300 ms). Most online players score 250–300 ms because of screen and input latency. Anything consistently below 250 ms on a standard computer or phone is very sharp.</p>
+      </details>
+      <details>
+        <summary>How long do the five red lights hold before going out?</summary>
+        <p>Each red light turns on one second apart. After the fifth light illuminates, the random hold lasts between 0.2 and 3.0 seconds before all five go dark simultaneously.</p>
+      </details>
+      <details>
+        <summary>Why are scores under 100 ms excluded from my Best time?</summary>
+        <p>Pure human visual reaction takes at least ~100–120 ms from photon to muscle twitch. Any tap under 100 ms is treated as anticipating the lights rather than reacting to them—mirroring the 100 ms World Athletics false-start cutoff.</p>
+      </details>
+      <details>
+        <summary>Why is my phone slower than a wired mouse or laptop keyboard?</summary>
+        <p>Capacitive touch layers, mobile display pipelines, and wireless polling intervals add tens of milliseconds. Compare your scores across sessions on the <em>same</em> device for an accurate trend.</p>
+      </details>
+      <details>
+        <summary>Where can I join daily challenges and compare scores?</summary>
+        <p>Use the <strong>Copy score to share</strong> button right after a run and post it on the <a href="https://www.facebook.com/ReactionTestDaily/" target="_blank" rel="noopener noreferrer" style="color:var(--mid);">ReactionTestDaily Facebook page</a>.</p>
+      </details>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    F1 Start Reaction Test · Join daily reflex challenges on <a href="https://www.facebook.com/ReactionTestDaily/" target="_blank" rel="noopener noreferrer">facebook.com/ReactionTestDaily</a> · All scores stay locally in your browser.
   </footer>
 
   <script>
     (function () {
       'use strict';
 
-      /* ======================================================================
-         Constants & Storage Keys
-         ====================================================================== */
-      const STORAGE_KEYS = {
-        best: 'f1_start_best_ms_v1',
-        sound: 'f1_start_sound_on_v1',
-        theme: 'f1_start_theme_v1'
+      const STORAGE_KEY = 'f1_rt_v2';
+      const ONLINE_MEDIAN_MS = 273;
+      const MAX_HISTORY = 20;
+      const LOCKOUT_MS = 450;
+
+      const el = {
+        hero: document.getElementById('test-hero'),
+        stage: document.getElementById('stage'),
+        gantry: document.getElementById('gantry'),
+        pods: Array.from(document.querySelectorAll('.pod')),
+        readout: document.getElementById('readout'),
+        metaLine: document.getElementById('metaLine'),
+        prompt: document.getElementById('prompt'),
+        actionRow: document.getElementById('actionRow'),
+        copyBtn: document.getElementById('copyBtn'),
+        soundBtn: document.getElementById('soundBtn'),
+        themeBtn: document.getElementById('themeBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        statBest: document.getElementById('statBest'),
+        statLast: document.getElementById('statLast'),
+        statAvg: document.getElementById('statAvg'),
+        statMedian: document.getElementById('statMedian'),
+        statAttempts: document.getElementById('statAttempts'),
+        statJumps: document.getElementById('statJumps'),
+        scaleMarker: document.getElementById('scaleMarker'),
+        historyChart: document.getElementById('historyChart'),
+        kpiSpread: document.getElementById('kpiSpread'),
+        kpiDelta: document.getElementById('kpiDelta'),
+        kpiDrive: document.getElementById('kpiDrive')
       };
 
-      const LIGHT_INTERVAL_MS = 1000;   // 1s per pod: 1s, 2s, 3s, 4s, 5s
-      const RANDOM_OUT_MIN_MS = 200;    // Minimum hold after 5th light
-      const RANDOM_OUT_MAX_MS = 3000;   // Maximum hold after 5th light
-      const RESTART_LOCKOUT_MS = 300;   // Prevents accidental double-tap clear
+      const defaultState = {
+        bestMs: null,
+        lastMs: null,
+        attempts: 0,
+        jumpStarts: 0,
+        history: [],
+        soundOn: false,
+        theme: 'dark'
+      };
 
-      /* ======================================================================
-         DOM References
-         ====================================================================== */
-      const stage = document.getElementById('stage');
-      const gantry = document.getElementById('gantry');
-      const pods = Array.from(document.querySelectorAll('.pod'));
-      const timerEl = document.getElementById('timer');
-      const subReadoutEl = document.getElementById('subReadout');
-      const statusEl = document.getElementById('status');
-
-      const bestDisplay = document.getElementById('bestDisplay');
-      const lastDisplay = document.getElementById('lastDisplay');
-      const avgDisplay = document.getElementById('avgDisplay');
-      const attemptsDisplay = document.getElementById('attemptsDisplay');
-
-      const soundToggle = document.getElementById('soundToggle');
-      const soundIcon = document.getElementById('soundIcon');
-      const soundLabel = document.getElementById('soundLabel');
-      const themeToggle = document.getElementById('themeToggle');
-      const themeIcon = document.getElementById('themeIcon');
-      const themeLabel = document.getElementById('themeLabel');
-      const resetBestBtn = document.getElementById('resetBestBtn');
-
-      /* ======================================================================
-         Application State
-         ====================================================================== */
-      // States: 'idle' | 'lights_sequence' | 'waiting_for_out' | 'lights_out' | 'result' | 'jump_start'
-      let state = 'idle';
-      let timeoutIds = [];
+      let state = loadState();
+      let phase = 'idle'; // idle | sequence | holding | go | result | jump
+      let timers = [];
       let rafId = null;
-      let startTime = 0;
-      let lockedUntil = 0;
-
-      let bestMs = loadBestMs();
-      let recentTimes = []; // Keeps last 5 valid times in ms
-      let lastMs = null;
-      let attempts = 0;
-
-      let soundEnabled = localStorage.getItem(STORAGE_KEYS.sound) === '1';
+      let lightsOutTs = 0;
+      let lockUntil = 0;
       let audioCtx = null;
 
-      /* ======================================================================
-         Formatting & Storage Helpers
-         ====================================================================== */
-      function loadBestMs() {
+      function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEYS.best);
-          if (!raw) return null;
-          const parsed = Number(raw);
-          return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-        } catch {
-          return null;
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState, history: [] };
+          const parsed = JSON.parse(raw);
+          const history = Array.isArray(parsed.history)
+            ? parsed.history.filter(n => typeof n === 'number' && Number.isFinite(n) && n >= 100).slice(-MAX_HISTORY)
+            : [];
+          const bestMs = typeof parsed.bestMs === 'number' && Number.isFinite(parsed.bestMs) && parsed.bestMs >= 100
+            ? parsed.bestMs
+            : (history.length ? Math.min(...history) : null);
+          return {
+            bestMs,
+            lastMs: typeof parsed.lastMs === 'number' && Number.isFinite(parsed.lastMs) ? parsed.lastMs : (history[history.length - 1] ?? null),
+            attempts: Number.isInteger(parsed.attempts) && parsed.attempts >= 0 ? parsed.attempts : history.length,
+            jumpStarts: Number.isInteger(parsed.jumpStarts) && parsed.jumpStarts >= 0 ? parsed.jumpStarts : 0,
+            history,
+            soundOn: Boolean(parsed.soundOn),
+            theme: parsed.theme === 'light' ? 'light' : 'dark'
+          };
+        } catch (_) {
+          return { ...defaultState, history: [] };
         }
       }
 
-      function saveBestMs(ms) {
+      function saveState() {
         try {
-          if (ms === null) {
-            localStorage.removeItem(STORAGE_KEYS.best);
-          } else {
-            localStorage.setItem(STORAGE_KEYS.best, String(ms));
-          }
-        } catch {
-          // Ignore storage quota/privacy mode errors
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          // Ignore storage quota / privacy mode errors
         }
       }
 
-      // Format ms as "00.000" (or "0.214" style depending on seconds)
-      function formatClock(ms) {
-        const clamped = Math.max(0, ms);
-        const seconds = clamped / 1000;
-        const fixed = seconds.toFixed(3);
-        const [intPart, decPart] = fixed.split('.');
-        return intPart.padStart(2, '0') + '.' + decPart;
+      function fmtSec(ms) {
+        if (ms === null || !Number.isFinite(ms)) return '--.---';
+        return (ms / 1000).toFixed(3);
       }
 
-      function formatResultSeconds(ms) {
-        return (Math.max(0, ms) / 1000).toFixed(3);
+      function calcMedian(arr) {
+        if (!arr.length) return null;
+        const sorted = [...arr].sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        return sorted.length % 2 === 0
+          ? Math.round((sorted[mid - 1] + sorted[mid]) / 2)
+          : sorted[mid];
       }
 
-      function getPaceLabel(ms) {
-        if (ms < 120) return 'Superhuman reaction!';
-        if (ms < 160) return 'Lightning quick!';
-        if (ms < 220) return 'F1 driver pace';
-        if (ms < 280) return 'Solid start';
-        if (ms < 360) return 'Clean getaway';
-        if (ms < 500) return 'Slightly cautious';
-        return 'Delayed launch';
+      function getTier(ms) {
+        if (ms < 100) return { label: 'Likely anticipation', cls: 'warn', badgeCls: 'warn' };
+        if (ms < 180) return { label: 'Lightning / Elite', cls: 'good', badgeCls: '' };
+        if (ms < 220) return { label: 'F1 grid level', cls: 'good', badgeCls: '' };
+        if (ms < 270) return { label: 'Sharp / Above average', cls: 'good', badgeCls: '' };
+        if (ms < 310) return { label: 'Average human', cls: 'mid', badgeCls: '' };
+        if (ms < 400) return { label: 'Slightly slow / lag', cls: 'warn', badgeCls: 'warn' };
+        return { label: 'Late launch', cls: 'bad', badgeCls: 'bad' };
       }
 
-      function updateStatsUI() {
-        bestDisplay.textContent = bestMs !== null ? formatResultSeconds(bestMs) : '--.---';
-        lastDisplay.textContent = lastMs !== null ? formatResultSeconds(lastMs) : '--.---';
-        attemptsDisplay.textContent = String(attempts);
-
-        if (recentTimes.length > 0) {
-          const sum = recentTimes.reduce((acc, v) => acc + v, 0);
-          avgDisplay.textContent = formatResultSeconds(sum / recentTimes.length);
-        } else {
-          avgDisplay.textContent = '--.---';
-        }
-
-        if (bestMs !== null) {
-          resetBestBtn.classList.remove('hidden');
-        } else {
-          resetBestBtn.classList.add('hidden');
-        }
-      }
-
-      /* ======================================================================
-         Theme & Sound Controls (Web Audio API)
-         ====================================================================== */
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const isDark = theme === 'dark';
-        themeIcon.textContent = isDark ? '☀️' : '🌙';
-        themeLabel.textContent = isDark ? 'Light' : 'Dark';
-        try {
-          localStorage.setItem(STORAGE_KEYS.theme, theme);
-        } catch {}
-      }
-
-      function initTheme() {
-        let saved = null;
-        try {
-          saved = localStorage.getItem(STORAGE_KEYS.theme);
-        } catch {}
-        if (saved === 'dark' || saved === 'light') {
-          applyTheme(saved);
-        } else {
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          applyTheme(prefersDark ? 'dark' : 'light');
-        }
-      }
-
-      function updateSoundUI() {
-        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-        soundToggle.classList.toggle('is-active', soundEnabled);
-        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-        soundLabel.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
-      }
-
-      function ensureAudioContext() {
-        if (!soundEnabled) return null;
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return null;
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
-      function playTone(frequency, durationSec, type = 'sine', volume = 0.08) {
-        const ctx = ensureAudioContext();
+      function playTone(freq, durationMs, type, gainVal) {
+        const ctx = ensureAudio();
         if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(frequency, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + durationSec + 0.01);
-        } catch {
-          // Audio playback is strictly optional
-        }
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(gainVal || 0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durationMs / 1000 + 0.02);
       }
 
-      /* ======================================================================
-         Light Pod & Timer Control
-         ====================================================================== */
-      function setAllPods(isOn) {
-        for (let i = 0; i < pods.length; i++) {
-          pods[i].classList.toggle('on', isOn);
-        }
-      }
-
-      function setPodCount(count) {
-        for (let i = 0; i < pods.length; i++) {
-          pods[i].classList.toggle('on', i < count);
-        }
-      }
-
-      function clearPending() {
-        while (timeoutIds.length > 0) {
-          clearTimeout(timeoutIds.pop());
-        }
+      function clearTimers() {
+        timers.forEach(id => clearTimeout(id));
+        timers = [];
         if (rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
         }
       }
 
-      function triggerShake() {
-        gantry.classList.remove('shake');
-        // Force reflow to restart animation cleanly
-        void gantry.offsetWidth;
-        gantry.classList.add('shake');
+      function setPod(index, on) {
+        if (el.pods[index]) el.pods[index].classList.toggle('on', on);
       }
 
-      function tickTimer() {
-        if (state !== 'lights_out') return;
-        const elapsed = performance.now() - startTime;
-        timerEl.textContent = formatClock(elapsed);
-        rafId = requestAnimationFrame(tickTimer);
+      function setAllPods(on) {
+        el.pods.forEach(pod => pod.classList.toggle('on', on));
       }
 
-      /* ======================================================================
-         Core State Machine
-         ====================================================================== */
-      function startSequence() {
-        clearPending();
-        ensureAudioContext();
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        el.themeBtn.textContent = state.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#0b0e13' : '#f3f5f9');
+      }
 
-        state = 'lights_sequence';
+      function applySoundBtn() {
+        el.soundBtn.setAttribute('aria-pressed', String(state.soundOn));
+        el.soundBtn.textContent = state.soundOn ? '🔊 Sound: On' : '🔇 Sound: Off';
+      }
+
+      function renderStats() {
+        const last5 = state.history.slice(-5);
+        const avg5 = last5.length ? Math.round(last5.reduce((a, b) => a + b, 0) / last5.length) : null;
+        const med = calcMedian(state.history);
+
+        el.statBest.textContent = fmtSec(state.bestMs);
+        el.statLast.textContent = fmtSec(state.lastMs);
+        el.statAvg.textContent = fmtSec(avg5);
+        el.statMedian.textContent = fmtSec(med);
+        el.statAttempts.textContent = String(state.attempts);
+        el.statJumps.textContent = String(state.jumpStarts);
+
+        // Update live benchmark marker using Avg (5) once >= 3 runs, otherwise Last
+        const refMs = last5.length >= 3 ? avg5 : state.lastMs;
+        if (refMs !== null) {
+          const pct = Math.max(0, Math.min(100, ((refMs - 100) / (450 - 100)) * 100));
+          el.scaleMarker.style.left = pct.toFixed(1) + '%';
+          el.scaleMarker.style.opacity = '1';
+          el.scaleMarker.textContent = (last5.length >= 3 ? 'Avg: ' : 'You: ') + refMs + ' ms';
+
+          const diff = refMs - ONLINE_MEDIAN_MS;
+          if (diff < 0) {
+            el.kpiDelta.textContent = Math.abs(diff) + ' ms faster';
+            el.kpiDelta.style.color = 'var(--good)';
+          } else if (diff > 0) {
+            el.kpiDelta.textContent = diff + ' ms slower';
+            el.kpiDelta.style.color = 'var(--warn)';
+          } else {
+            el.kpiDelta.textContent = 'Exact median';
+            el.kpiDelta.style.color = 'var(--mid)';
+          }
+
+          // 90 km/h = 25 m/s => distance (m) = ms * 0.025
+          const meters = (refMs * 0.025).toFixed(2);
+          el.kpiDrive.textContent = meters + ' m';
+        } else {
+          el.scaleMarker.style.opacity = '0';
+          el.kpiDelta.textContent = '--';
+          el.kpiDelta.style.color = '';
+          el.kpiDrive.textContent = '--';
+        }
+
+        // Update last-10 chart & spread
+        const recent = state.history.slice(-10);
+        if (!recent.length) {
+          el.historyChart.innerHTML = '<div class="history-empty">Complete a valid start above to plot your last 10 reaction times.</div>';
+          el.kpiSpread.textContent = '--';
+        } else {
+          const minV = Math.min(...recent);
+          const maxV = Math.max(...recent);
+          el.kpiSpread.textContent = recent.length >= 2 ? (maxV - minV) + ' ms' : '--';
+          const scaleMax = Math.max(360, maxV + 20);
+          el.historyChart.innerHTML = recent.map(ms => {
+            const h = Math.max(10, Math.round((ms / scaleMax) * 74));
+            const colorCls = ms < 270 ? 'good' : (ms >= 310 ? 'warn' : '');
+            return '<div class="bar-col">' +
+              '<span class="bar-val">' + ms + '</span>' +
+              '<div class="bar-fill ' + colorCls + '" style="height:' + h + 'px;"></div>' +
+              '</div>';
+          }).join('');
+        }
+      }
+
+      function startRound() {
+        clearTimers();
+        ensureAudio();
+        el.gantry.classList.remove('jump');
+        el.readout.className = 'readout';
+        el.readout.textContent = '0.000';
+        el.metaLine.textContent = 'Red lights coming on…';
+        el.prompt.textContent = 'Hold steady — go the instant all lights turn off.';
+        el.actionRow.hidden = true;
         setAllPods(false);
-        gantry.classList.remove('shake');
+        phase = 'sequence';
 
-        timerEl.className = 'timer';
-        timerEl.textContent = '00.000';
-        subReadoutEl.innerHTML = '';
-        statusEl.className = 'status';
-        statusEl.textContent = 'Get ready...';
+        // Pod 0 lights immediately; Pods 1–4 light at 1-second intervals (FIA rule)
+        setPod(0, true);
+        playTone(460, 120, 'triangle', 0.08);
 
-        // Light up pods 1 through 5 sequentially at exact 1000ms intervals
-        for (let i = 1; i <= 5; i++) {
-          const id = setTimeout(() => {
-            if (state !== 'lights_sequence') return;
-            setPodCount(i);
-            playTone(440, 0.09, 'triangle', 0.075);
-
-            if (i === 5) {
-              state = 'waiting_for_out';
-              const randomDelay =
-                RANDOM_OUT_MIN_MS + Math.random() * (RANDOM_OUT_MAX_MS - RANDOM_OUT_MIN_MS);
-
-              const outId = setTimeout(() => {
-                if (state !== 'waiting_for_out') return;
-                lightsOut();
-              }, randomDelay);
-              timeoutIds.push(outId);
+        for (let i = 1; i < 5; i++) {
+          timers.push(setTimeout(() => {
+            if (phase !== 'sequence') return;
+            setPod(i, true);
+            playTone(460, 120, 'triangle', 0.08);
+            if (i === 4) {
+              phase = 'holding';
+              el.metaLine.textContent = 'All 5 lights on — ready…';
+              const holdMs = 200 + Math.random() * 2800; // random 0.2–3.0 s
+              timers.push(setTimeout(() => {
+                if (phase !== 'holding') return;
+                rafId = requestAnimationFrame(() => {
+                  rafId = null;
+                  if (phase !== 'holding') return;
+                  setAllPods(false);
+                  phase = 'go';
+                  lightsOutTs = performance.now();
+                  el.metaLine.textContent = 'LIGHTS OUT!';
+                  el.prompt.textContent = 'TAP / PRESS SPACE NOW!';
+                });
+              }, holdMs));
             }
-          }, i * LIGHT_INTERVAL_MS);
-
-          timeoutIds.push(id);
+          }, i * 1000));
         }
       }
 
-      function lightsOut() {
+      function triggerJumpStart() {
+        clearTimers();
+        phase = 'jump';
+        lockUntil = performance.now() + LOCKOUT_MS;
+        state.jumpStarts += 1;
+        saveState();
+        renderStats();
+
+        setAllPods(true);
+        el.gantry.classList.remove('jump');
+        void el.gantry.offsetWidth;
+        el.gantry.classList.add('jump');
+
+        el.readout.className = 'readout bad';
+        void el.readout.offsetWidth;
+        el.readout.classList.add('shake');
+        el.readout.textContent = 'JUMP START!';
+        el.metaLine.innerHTML = '<span class="badge bad">False start</span> You moved before lights out.';
+        el.prompt.textContent = 'Tap/click or press Space to reset on the grid.';
+        el.actionRow.hidden = true;
+        playTone(170, 260, 'sawtooth', 0.09);
+      }
+
+      function finishRound() {
+        const elapsedMs = Math.max(0, Math.round(performance.now() - lightsOutTs));
+        phase = 'result';
+        lockUntil = performance.now() + LOCKOUT_MS;
+
+        const tier = getTier(elapsedMs);
+        el.readout.className = 'readout ' + tier.cls;
+        el.readout.textContent = fmtSec(elapsedMs);
+
+        if (elapsedMs < 100) {
+          el.metaLine.innerHTML =
+            '<span>' + elapsedMs + ' ms</span>' +
+            '<span class="badge warn">Likely anticipation (&lt;100 ms)</span>' +
+            '<span>Excluded from Best</span>';
+          el.prompt.textContent = 'Wait for lights out — tap or press Space to try again.';
+          el.actionRow.hidden = true;
+          return;
+        }
+
+        const isNewBest = state.bestMs === null || elapsedMs < state.bestMs;
+        state.attempts += 1;
+        state.lastMs = elapsedMs;
+        state.history.push(elapsedMs);
+        if (state.history.length > MAX_HISTORY) state.history = state.history.slice(-MAX_HISTORY);
+        if (isNewBest) state.bestMs = elapsedMs;
+
+        saveState();
+        renderStats();
+
+        el.metaLine.innerHTML =
+          '<span>' + elapsedMs + ' ms</span>' +
+          '<span>· <strong>' + tier.label + '</strong></span>' +
+          (isNewBest ? '<span class="badge">New best!</span>' : '');
+        el.prompt.textContent = 'Tap/click or press Space to race again.';
+        el.copyBtn.textContent = '📋 Copy score to share';
+        el.actionRow.hidden = false;
+      }
+
+      function handleAction() {
+        if (performance.now() < lockUntil) return;
+        if (phase === 'idle' || phase === 'result' || phase === 'jump') {
+          startRound();
+        } else if (phase === 'sequence' || phase === 'holding') {
+          triggerJumpStart();
+        } else if (phase === 'go') {
+          finishRound();
+        }
+      }
+
+      // Pointer handling: whole stage reacts immediately on pointerdown, ignoring buttons/links
+      el.stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('button, a')) return;
+        handleAction();
+      });
+
+      // Keyboard handling: Space / Enter when not focused on a control or FAQ summary
+      document.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.code !== 'Space' && e.code !== 'Enter') return;
+        if (e.target.closest && e.target.closest('button, a, summary, input, textarea, select')) return;
+        if (e.code === 'Space') e.preventDefault();
+        handleAction();
+      });
+
+      // Controls
+      el.soundBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        applySoundBtn();
+        if (state.soundOn) playTone(520, 80, 'triangle', 0.06);
+      });
+
+      el.themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        clearTimers();
         setAllPods(false);
-        startTime = performance.now();
-        state = 'lights_out';
-        statusEl.textContent = 'Go!';
-        playTone(880, 0.14, 'sine', 0.09);
-        rafId = requestAnimationFrame(tickTimer);
-      }
-
-      function handleJumpStart() {
-        clearPending();
-        state = 'jump_start';
-        lockedUntil = performance.now() + RESTART_LOCKOUT_MS;
-
-        setAllPods(false);
-        triggerShake();
-        playTone(180, 0.24, 'sawtooth', 0.06);
-
-        timerEl.className = 'timer is-jump';
-        timerEl.textContent = 'Jump start!';
-        subReadoutEl.textContent = '';
-        statusEl.className = 'status is-jump';
-        statusEl.textContent = 'Too early — wait for the lights to go out. Tap or press Space to try again.';
-      }
-
-      function handleReaction() {
-        const reactionMs = performance.now() - startTime;
-        clearPending();
-        state = 'result';
-        lockedUntil = performance.now() + RESTART_LOCKOUT_MS;
-
-        const isNewBest = bestMs === null || reactionMs < bestMs;
-        if (isNewBest) {
-          bestMs = reactionMs;
-          saveBestMs(bestMs);
-        }
-
-        lastMs = reactionMs;
-        attempts += 1;
-        recentTimes.push(reactionMs);
-        if (recentTimes.length > 5) {
-          recentTimes.shift();
-        }
-        updateStatsUI();
-
-        timerEl.className = isNewBest ? 'timer is-best' : 'timer';
-        timerEl.textContent = formatResultSeconds(reactionMs);
-
-        const msRounded = Math.round(reactionMs);
-        const paceLabel = getPaceLabel(reactionMs);
-        subReadoutEl.innerHTML =
-          `${msRounded} ms · <span class="badge-pace">${paceLabel}</span>` +
-          (isNewBest ? `<span class="badge-best">New best!</span>` : '');
-
-        statusEl.className = 'status';
-        statusEl.textContent = 'Tap/click or press Space to race again.';
-      }
-
-      function handlePrimaryAction() {
-        if (state === 'idle' || state === 'result' || state === 'jump_start') {
-          if (performance.now() < lockedUntil) return;
-          startSequence();
-        } else if (state === 'lights_sequence' || state === 'waiting_for_out') {
-          handleJumpStart();
-        } else if (state === 'lights_out') {
-          handleReaction();
-        }
-      }
-
-      function cancelOnBackground() {
-        if (state === 'lights_sequence' || state === 'waiting_for_out' || state === 'lights_out') {
-          clearPending();
-          setAllPods(false);
-          state = 'idle';
-          timerEl.className = 'timer';
-          timerEl.textContent = '00.000';
-          subReadoutEl.textContent = '';
-          statusEl.className = 'status';
-          statusEl.textContent = 'Run cancelled (tab unfocused). Tap or press Space when ready.';
-        }
-      }
-
-      /* ======================================================================
-         Event Listeners
-         ====================================================================== */
-      // Zero-latency pointer input on the main stage
-      stage.addEventListener('pointerdown', (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
-        e.preventDefault();
-        handlePrimaryAction();
+        el.gantry.classList.remove('jump');
+        phase = 'idle';
+        state.bestMs = null;
+        state.lastMs = null;
+        state.attempts = 0;
+        state.jumpStarts = 0;
+        state.history = [];
+        saveState();
+        renderStats();
+        el.readout.className = 'readout';
+        el.readout.textContent = '0.000';
+        el.metaLine.textContent = 'Tap/click the gantry or press Space to line up';
+        el.prompt.textContent = 'Five red lights on, random hold (0.2–3.0 s), go when they go out.';
+        el.actionRow.hidden = true;
       });
 
-      // Keyboard input (Space / Enter), ignoring repeats
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' || e.code === 'Enter') {
-          // If a utility button is focused, let Space/Enter trigger nothing unexpected
-          const active = document.activeElement;
-          if (active && active.tagName === 'BUTTON') {
-            return;
-          }
-          if (e.repeat) {
-            e.preventDefault();
-            return;
-          }
-          e.preventDefault();
-          handlePrimaryAction();
-        }
-      });
-
-      // Cancel active runs if user switches tabs or minimizes window
-      window.addEventListener('blur', cancelOnBackground);
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) cancelOnBackground();
-      });
-
-      // Utility button handlers (stopPropagation + blur to keep Space clean)
-      soundToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
-      soundToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        soundEnabled = !soundEnabled;
+      el.copyBtn.addEventListener('click', async () => {
+        const last5 = state.history.slice(-5);
+        const avg5 = last5.length ? Math.round(last5.reduce((a, b) => a + b, 0) / last5.length) : null;
+        const text =
+          'My F1 start reaction: ' + fmtSec(state.lastMs) + ' s' +
+          (avg5 !== null ? ' (Avg 5: ' + fmtSec(avg5) + ' s)' : '') +
+          ' | Best: ' + fmtSec(state.bestMs) + ' s — Beat it: ' + window.location.href;
         try {
-          localStorage.setItem(STORAGE_KEYS.sound, soundEnabled ? '1' : '0');
-        } catch {}
-        updateSoundUI();
-        if (soundEnabled) {
-          playTone(660, 0.08, 'sine', 0.06);
+          await navigator.clipboard.writeText(text);
+          el.copyBtn.textContent = '✅ Copied!';
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          el.copyBtn.textContent = '✅ Copied!';
         }
-        soundToggle.blur();
+        setTimeout(() => { el.copyBtn.textContent = '📋 Copy score to share'; }, 2000);
       });
 
-      themeToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
-      themeToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const current = document.documentElement.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-        themeToggle.blur();
-      });
-
-      resetBestBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-      resetBestBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        bestMs = null;
-        saveBestMs(null);
-        updateStatsUI();
-        resetBestBtn.blur();
-      });
-
-      /* ======================================================================
-         Initial Boot
-         ====================================================================== */
-      initTheme();
-      updateSoundUI();
-      updateStatsUI();
+      // Init
+      applyTheme();
+      applySoundBtn();
+      renderStats();
     })();
   </script>
 </body>

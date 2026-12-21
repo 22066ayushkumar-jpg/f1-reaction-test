@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>F1 Start Timer — Reaction Test</title>
+  <style>
+    /* ==========================================================================
+       Theme Variables & Reset
+       ========================================================================== */
+    :root {
+      --bg: #f4f4f6;
+      --surface: #e7e7ec;
+      --surface-hover: #dcdce3;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --text-subtle: #71717a;
+      --border: rgba(24, 24, 27, 0.12);
+
+      --gantry-bar: #1e1e22;
+      --pod-bg: #111113;
+      --pod-border: #2a2a30;
+      --lens-off: #27272c;
+      --lens-off-highlight: #34343b;
+      --lens-red: #ff1e1e;
+      --lens-red-core: #ff7b7b;
+      --lens-red-glow: rgba(255, 30, 30, 0.72);
+      --lens-red-ambient: rgba(255, 30, 30, 0.34);
+
+      --accent-red: #dc2626;
+      --accent-green: #16a34a;
+      --accent-amber: #d97706;
+      --focus-ring: #2563eb;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f11;
+      --surface: #1b1b1f;
+      --surface-hover: #26262c;
+      --text: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-subtle: #71717a;
+      --border: rgba(244, 244, 246, 0.12);
+
+      --gantry-bar: #27272c;
+      --pod-bg: #08080a;
+      --pod-border: #323238;
+      --lens-off: #1e1e22;
+      --lens-off-highlight: #2a2a30;
+
+      --accent-red: #f87171;
+      --accent-green: #4ade80;
+      --accent-amber: #fbbf24;
+      --focus-ring: #60a5fa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       Main Interactive Stage
+       ========================================================================== */
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem 1rem 4.5rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* ==========================================================================
+       F1 Starting Lights Gantry
+       ========================================================================== */
+    .gantry {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2.2vw, 18px);
+      width: 100%;
+      max-width: 580px;
+      margin-bottom: clamp(1.75rem, 5vw, 2.75rem);
+      padding: 0 4px;
+    }
+
+    /* Horizontal crossbar behind the 5 pods */
+    .gantry::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: clamp(16px, 3.2vw, 24px);
+      transform: translateY(-50%);
+      background: var(--gantry-bar);
+      border-radius: 999px;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.14);
+      z-index: 0;
+    }
+
+    .pod {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1 1 0;
+      max-width: 96px;
+      min-width: 48px;
+      padding: clamp(8px, 1.8vw, 14px) clamp(7px, 1.6vw, 12px);
+      gap: clamp(6px, 1.4vw, 11px);
+      background: var(--pod-bg);
+      border: 2px solid var(--pod-border);
+      border-radius: clamp(12px, 2.5vw, 20px);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Individual recessed circular LED lens */
+    .lens {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        var(--lens-off-highlight) 0%,
+        var(--lens-off) 65%,
+        #141417 100%
+      );
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.72),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+      /* ZERO transition on lights for mathematically instant flash */
+    }
+
+    /* Subtle inner lens texture ring */
+    .lens::after {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    /* Bottom 2 lenses glow vivid F1 LED red when pod has .on */
+    .pod.on .lens-active {
+      background: radial-gradient(
+        circle at 38% 35%,
+        var(--lens-red-core) 0%,
+        var(--lens-red) 42%,
+        #c80000 100%
+      );
+      box-shadow:
+        0 0 14px var(--lens-red-glow),
+        0 0 32px var(--lens-red-ambient),
+        inset 0 2px 5px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 6px rgba(100, 0, 0, 0.55);
+    }
+
+    .pod.on .lens-active::after {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Subtle shake animation on Jump Start */
+    @keyframes gantry-shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
+    }
+
+    .shake {
+      animation: gantry-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* ==========================================================================
+       Timer Readout & Status Text
+       ========================================================================== */
+    .readout-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .timer {
+      font-size: clamp(3.4rem, 13vw, 6.4rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .timer.is-jump {
+      color: var(--accent-red);
+      font-size: clamp(2.4rem, 8.5vw, 4.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .timer.is-best {
+      color: var(--accent-green);
+    }
+
+    .sub-readout {
+      min-height: 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.9rem;
+    }
+
+    .sub-readout .badge-best {
+      color: var(--accent-green);
+      font-weight: 700;
+      margin-left: 0.4rem;
+    }
+
+    .sub-readout .badge-pace {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .status {
+      min-height: 2.8rem;
+      max-width: 440px;
+      font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 1.65rem;
+    }
+
+    .status.is-jump {
+      color: var(--accent-red);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Stats Strip (Best, Last, Avg 5, Attempts)
+       ========================================================================== */
+    .best-line {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.65rem;
+    }
+
+    .best-line span {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 0.35rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-item strong {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-left: 0.25rem;
+    }
+
+    /* ==========================================================================
+       Bottom Corner Utility Controls
+       ========================================================================== */
+    .controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.15rem;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: auto;
+    }
+
+    .util-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .util-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .util-btn.is-active {
+      color: var(--text);
+      border-color: var(--text-subtle);
+    }
+
+    .util-btn.link-btn {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-subtle);
+      padding: 0.42rem 0.65rem;
+    }
+
+    .util-btn.link-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .util-btn.hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (max-width: 420px) {
+      .controls {
+        padding: 0.65rem 0.75rem;
+      }
+      .util-btn {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.76rem;
+      }
+      .gantry {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage" role="application" aria-label="F1 Start Reaction Test">
+    <!-- 5 Starting Light Pods on a Horizontal Gantry -->
+    <div class="gantry" id="gantry" aria-hidden="true">
+      <div class="pod" data-pod="0">
+        <div class="lens"></div>
+        <div class="lens"></div>
+        <div class="lens lens-active"></div>
+        <div class="lens lens-active"></div>
+      </div>
+      <div class="pod" data-pod="1">
+        <div class="lens"></div>
+        <div class="lens"></div>
+        <div class="lens lens-active"></div>
+        <div class="lens lens-active"></div>
+      </div>
+      <div class="pod" data-pod="2">
+        <div class="lens"></div>
+        <div class="lens"></div>
+        <div class="lens lens-active"></div>
+        <div class="lens lens-active"></div>
+      </div>
+      <div class="pod" data-pod="3">
+        <div class="lens"></div>
+        <div class="lens"></div>
+        <div class="lens lens-active"></div>
+        <div class="lens lens-active"></div>
+      </div>
+      <div class="pod" data-pod="4">
+        <div class="lens"></div>
+        <div class="lens"></div>
+        <div class="lens lens-active"></div>
+        <div class="lens lens-active"></div>
+      </div>
+    </div>
+
+    <!-- Readout & Instructions -->
+    <div class="readout-wrap">
+      <div class="timer" id="timer" aria-live="polite">00.000</div>
+      <div class="sub-readout" id="subReadout"></div>
+      <p class="status" id="status">
+        Tap/click or press Space when you're ready to race, then tap again when the lights go out.
+      </p>
+
+      <div class="best-line">
+        <span>Best:</span><strong id="bestDisplay">--.---</strong>
+      </div>
+
+      <div class="stats-strip" id="statsStrip">
+        <div class="stat-item">Last:<strong id="lastDisplay">--.---</strong></div>
+        <div class="stat-item">Avg (5):<strong id="avgDisplay">--.---</strong></div>
+        <div class="stat-item">Attempts:<strong id="attemptsDisplay">0</strong></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Subtle Bottom Corner Utility Controls -->
+  <footer class="controls" id="controls">
+    <div class="controls-group">
+      <button type="button" class="util-btn" id="soundToggle" aria-pressed="false">
+        <span id="soundIcon" aria-hidden="true">🔇</span>
+        <span id="soundLabel">Sound: Off</span>
+      </button>
+      <button type="button" class="util-btn" id="themeToggle" aria-label="Toggle dark or light theme">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+
+    <div class="controls-group">
+      <button type="button" class="util-btn link-btn hidden" id="resetBestBtn">
+        Reset best
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         Constants & Storage Keys
+         ====================================================================== */
+      const STORAGE_KEYS = {
+        best: 'f1_start_best_ms_v1',
+        sound: 'f1_start_sound_on_v1',
+        theme: 'f1_start_theme_v1'
+      };
+
+      const LIGHT_INTERVAL_MS = 1000;   // 1s per pod: 1s, 2s, 3s, 4s, 5s
+      const RANDOM_OUT_MIN_MS = 200;    // Minimum hold after 5th light
+      const RANDOM_OUT_MAX_MS = 3000;   // Maximum hold after 5th light
+      const RESTART_LOCKOUT_MS = 300;   // Prevents accidental double-tap clear
+
+      /* ======================================================================
+         DOM References
+         ====================================================================== */
+      const stage = document.getElementById('stage');
+      const gantry = document.getElementById('gantry');
+      const pods = Array.from(document.querySelectorAll('.pod'));
+      const timerEl = document.getElementById('timer');
+      const subReadoutEl = document.getElementById('subReadout');
+      const statusEl = document.getElementById('status');
+
+      const bestDisplay = document.getElementById('bestDisplay');
+      const lastDisplay = document.getElementById('lastDisplay');
+      const avgDisplay = document.getElementById('avgDisplay');
+      const attemptsDisplay = document.getElementById('attemptsDisplay');
+
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const resetBestBtn = document.getElementById('resetBestBtn');
+
+      /* ======================================================================
+         Application State
+         ====================================================================== */
+      // States: 'idle' | 'lights_sequence' | 'waiting_for_out' | 'lights_out' | 'result' | 'jump_start'
+      let state = 'idle';
+      let timeoutIds = [];
+      let rafId = null;
+      let startTime = 0;
+      let lockedUntil = 0;
+
+      let bestMs = loadBestMs();
+      let recentTimes = []; // Keeps last 5 valid times in ms
+      let lastMs = null;
+      let attempts = 0;
+
+      let soundEnabled = localStorage.getItem(STORAGE_KEYS.sound) === '1';
+      let audioCtx = null;
+
+      /* ======================================================================
+         Formatting & Storage Helpers
+         ====================================================================== */
+      function loadBestMs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.best);
+          if (!raw) return null;
+          const parsed = Number(raw);
+          return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveBestMs(ms) {
+        try {
+          if (ms === null) {
+            localStorage.removeItem(STORAGE_KEYS.best);
+          } else {
+            localStorage.setItem(STORAGE_KEYS.best, String(ms));
+          }
+        } catch {
+          // Ignore storage quota/privacy mode errors
+        }
+      }
+
+      // Format ms as "00.000" (or "0.214" style depending on seconds)
+      function formatClock(ms) {
+        const clamped = Math.max(0, ms);
+        const seconds = clamped / 1000;
+        const fixed = seconds.toFixed(3);
+        const [intPart, decPart] = fixed.split('.');
+        return intPart.padStart(2, '0') + '.' + decPart;
+      }
+
+      function formatResultSeconds(ms) {
+        return (Math.max(0, ms) / 1000).toFixed(3);
+      }
+
+      function getPaceLabel(ms) {
+        if (ms < 120) return 'Superhuman reaction!';
+        if (ms < 160) return 'Lightning quick!';
+        if (ms < 220) return 'F1 driver pace';
+        if (ms < 280) return 'Solid start';
+        if (ms < 360) return 'Clean getaway';
+        if (ms < 500) return 'Slightly cautious';
+        return 'Delayed launch';
+      }
+
+      function updateStatsUI() {
+        bestDisplay.textContent = bestMs !== null ? formatResultSeconds(bestMs) : '--.---';
+        lastDisplay.textContent = lastMs !== null ? formatResultSeconds(lastMs) : '--.---';
+        attemptsDisplay.textContent = String(attempts);
+
+        if (recentTimes.length > 0) {
+          const sum = recentTimes.reduce((acc, v) => acc + v, 0);
+          avgDisplay.textContent = formatResultSeconds(sum / recentTimes.length);
+        } else {
+          avgDisplay.textContent = '--.---';
+        }
+
+        if (bestMs !== null) {
+          resetBestBtn.classList.remove('hidden');
+        } else {
+          resetBestBtn.classList.add('hidden');
+        }
+      }
+
+      /* ======================================================================
+         Theme & Sound Controls (Web Audio API)
+         ====================================================================== */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        try {
+          localStorage.setItem(STORAGE_KEYS.theme, theme);
+        } catch {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(STORAGE_KEYS.theme);
+        } catch {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      function updateSoundUI() {
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggle.classList.toggle('is-active', soundEnabled);
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+      }
+
+      function ensureAudioContext() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(frequency, durationSec, type = 'sine', volume = 0.08) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(frequency, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.01);
+        } catch {
+          // Audio playback is strictly optional
+        }
+      }
+
+      /* ======================================================================
+         Light Pod & Timer Control
+         ====================================================================== */
+      function setAllPods(isOn) {
+        for (let i = 0; i < pods.length; i++) {
+          pods[i].classList.toggle('on', isOn);
+        }
+      }
+
+      function setPodCount(count) {
+        for (let i = 0; i < pods.length; i++) {
+          pods[i].classList.toggle('on', i < count);
+        }
+      }
+
+      function clearPending() {
+        while (timeoutIds.length > 0) {
+          clearTimeout(timeoutIds.pop());
+        }
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function triggerShake() {
+        gantry.classList.remove('shake');
+        // Force reflow to restart animation cleanly
+        void gantry.offsetWidth;
+        gantry.classList.add('shake');
+      }
+
+      function tickTimer() {
+        if (state !== 'lights_out') return;
+        const elapsed = performance.now() - startTime;
+        timerEl.textContent = formatClock(elapsed);
+        rafId = requestAnimationFrame(tickTimer);
+      }
+
+      /* ======================================================================
+         Core State Machine
+         ====================================================================== */
+      function startSequence() {
+        clearPending();
+        ensureAudioContext();
+
+        state = 'lights_sequence';
+        setAllPods(false);
+        gantry.classList.remove('shake');
+
+        timerEl.className = 'timer';
+        timerEl.textContent = '00.000';
+        subReadoutEl.innerHTML = '';
+        statusEl.className = 'status';
+        statusEl.textContent = 'Get ready...';
+
+        // Light up pods 1 through 5 sequentially at exact 1000ms intervals
+        for (let i = 1; i <= 5; i++) {
+          const id = setTimeout(() => {
+            if (state !== 'lights_sequence') return;
+            setPodCount(i);
+            playTone(440, 0.09, 'triangle', 0.075);
+
+            if (i === 5) {
+              state = 'waiting_for_out';
+              const randomDelay =
+                RANDOM_OUT_MIN_MS + Math.random() * (RANDOM_OUT_MAX_MS - RANDOM_OUT_MIN_MS);
+
+              const outId = setTimeout(() => {
+                if (state !== 'waiting_for_out') return;
+                lightsOut();
+              }, randomDelay);
+              timeoutIds.push(outId);
+            }
+          }, i * LIGHT_INTERVAL_MS);
+
+          timeoutIds.push(id);
+        }
+      }
+
+      function lightsOut() {
+        setAllPods(false);
+        startTime = performance.now();
+        state = 'lights_out';
+        statusEl.textContent = 'Go!';
+        playTone(880, 0.14, 'sine', 0.09);
+        rafId = requestAnimationFrame(tickTimer);
+      }
+
+      function handleJumpStart() {
+        clearPending();
+        state = 'jump_start';
+        lockedUntil = performance.now() + RESTART_LOCKOUT_MS;
+
+        setAllPods(false);
+        triggerShake();
+        playTone(180, 0.24, 'sawtooth', 0.06);
+
+        timerEl.className = 'timer is-jump';
+        timerEl.textContent = 'Jump start!';
+        subReadoutEl.textContent = '';
+        statusEl.className = 'status is-jump';
+        statusEl.textContent = 'Too early — wait for the lights to go out. Tap or press Space to try again.';
+      }
+
+      function handleReaction() {
+        const reactionMs = performance.now() - startTime;
+        clearPending();
+        state = 'result';
+        lockedUntil = performance.now() + RESTART_LOCKOUT_MS;
+
+        const isNewBest = bestMs === null || reactionMs < bestMs;
+        if (isNewBest) {
+          bestMs = reactionMs;
+          saveBestMs(bestMs);
+        }
+
+        lastMs = reactionMs;
+        attempts += 1;
+        recentTimes.push(reactionMs);
+        if (recentTimes.length > 5) {
+          recentTimes.shift();
+        }
+        updateStatsUI();
+
+        timerEl.className = isNewBest ? 'timer is-best' : 'timer';
+        timerEl.textContent = formatResultSeconds(reactionMs);
+
+        const msRounded = Math.round(reactionMs);
+        const paceLabel = getPaceLabel(reactionMs);
+        subReadoutEl.innerHTML =
+          `${msRounded} ms · <span class="badge-pace">${paceLabel}</span>` +
+          (isNewBest ? `<span class="badge-best">New best!</span>` : '');
+
+        statusEl.className = 'status';
+        statusEl.textContent = 'Tap/click or press Space to race again.';
+      }
+
+      function handlePrimaryAction() {
+        if (state === 'idle' || state === 'result' || state === 'jump_start') {
+          if (performance.now() < lockedUntil) return;
+          startSequence();
+        } else if (state === 'lights_sequence' || state === 'waiting_for_out') {
+          handleJumpStart();
+        } else if (state === 'lights_out') {
+          handleReaction();
+        }
+      }
+
+      function cancelOnBackground() {
+        if (state === 'lights_sequence' || state === 'waiting_for_out' || state === 'lights_out') {
+          clearPending();
+          setAllPods(false);
+          state = 'idle';
+          timerEl.className = 'timer';
+          timerEl.textContent = '00.000';
+          subReadoutEl.textContent = '';
+          statusEl.className = 'status';
+          statusEl.textContent = 'Run cancelled (tab unfocused). Tap or press Space when ready.';
+        }
+      }
+
+      /* ======================================================================
+         Event Listeners
+         ====================================================================== */
+      // Zero-latency pointer input on the main stage
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        handlePrimaryAction();
+      });
+
+      // Keyboard input (Space / Enter), ignoring repeats
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          // If a utility button is focused, let Space/Enter trigger nothing unexpected
+          const active = document.activeElement;
+          if (active && active.tagName === 'BUTTON') {
+            return;
+          }
+          if (e.repeat) {
+            e.preventDefault();
+            return;
+          }
+          e.preventDefault();
+          handlePrimaryAction();
+        }
+      });
+
+      // Cancel active runs if user switches tabs or minimizes window
+      window.addEventListener('blur', cancelOnBackground);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelOnBackground();
+      });
+
+      // Utility button handlers (stopPropagation + blur to keep Space clean)
+      soundToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        try {
+          localStorage.setItem(STORAGE_KEYS.sound, soundEnabled ? '1' : '0');
+        } catch {}
+        updateSoundUI();
+        if (soundEnabled) {
+          playTone(660, 0.08, 'sine', 0.06);
+        }
+        soundToggle.blur();
+      });
+
+      themeToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
+      themeToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+        themeToggle.blur();
+      });
+
+      resetBestBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      resetBestBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bestMs = null;
+        saveBestMs(null);
+        updateStatsUI();
+        resetBestBtn.blur();
+      });
+
+      /* ======================================================================
+         Initial Boot
+         ====================================================================== */
+      initTheme();
+      updateSoundUI();
+      updateStatsUI();
+    })();
+  </script>
+</body>
+</html>
